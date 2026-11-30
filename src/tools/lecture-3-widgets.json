@@ -1,0 +1,8 @@
+[
+  {"after": "\\textbf{Paths and codewords.}", "end": "\\end{blockgraybox}", "widget": "c3-encoder"},
+  {"after": "both errors are corrected.", "widget": "tp1-viterbi"},
+  {"after": "as long as they are spread out.", "widget": "tp1-viterbi", "args": "start=long"},
+  {"figure": 1, "scale": 1.35},
+  {"figure": 2, "scale": 1.25},
+  {"figure": 3, "scale": 1.45}
+]

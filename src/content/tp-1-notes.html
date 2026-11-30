@@ -1,0 +1,78 @@
+<!-- Written by hand for TP1 (not generated). The widget is the script tp1-viterbi.js of the widgets folder;
+     the classes levels, level and timeline are in style.css ("TP pages"). -->
+<h3 class="cn-h cn-l1" id="cn-1"><span class="cn-num">1</span> Before the session</h3>
+<ul class="tex-list">
+<li>Bring a laptop with Python 3, <code>numpy</code>, <code>matplotlib</code>, and Jupyter or VS Code to open a notebook.</li>
+<li>Download the zip above and unpack it: the notebook and the two Python files must stay in the same folder. Open the notebook and run its first cell. If it prints the levels of the mission, you are ready.</li>
+<li>Read again the algorithm of <a href="lecture-3.html#cn-3-3">Section 3.3</a> and the worked example of <a href="lecture-3.html#cn-3-5">Section 3.5</a>, and the rule <a href="lecture-1.html#eq-1-6">(1.6)</a> of Lecture 1: the three decoders of the session are this rule, three times.</li>
+</ul>
+<h3 class="cn-h cn-l1" id="cn-2"><span class="cn-num">2</span> Warm-up: watch the algorithm (10 minutes)</h3>
+<p>Before you write a Viterbi decoder, watch one work. The page below runs the algorithm of Section 3.3 on the \((7,5)_8\) code, on the worked example of Section 3.5 and then on a longer message with Gaussian noise. There is nothing to compute by hand here: step, play, and look.</p>
+<div class="widget" data-widget="tp1-viterbi" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
+<p><strong>Three things to look at.</strong></p>
+<ol class="tex-list enum-decimal enum-dot">
+<li><strong>The example of the notes.</strong> Step through the six sections and compare each column of costs with the figure of Section 3.5. In which section does a state have to choose between two arrivals for the first time? Where are the two ties?</li>
+<li><strong>How many wrong bits does it take?</strong> Click the received bits to flip them. Two wrong bits never fool the decoder. Find three that do, and look at where they sit. What does this say about the free distance of the code?</li>
+<li><strong>Merging and detours.</strong> Switch to the long message and press Play. How many sections behind the front are the bits decided? With the same noise, compare the decoder that uses hard decisions with the one that uses the LLRs, then move \(E_b/N_0\) until each of them fails. When a decoder fails, look at the wrong hard decisions under the detour: how tall are their bars?</li>
+</ol>
+<h3 class="cn-h cn-l1" id="cn-3"><span class="cn-num">3</span> The mission, part by part</h3>
+<p>The probe sends each picture several times, with different codes and always with the same energy per picture. You get the recordings: one LLR for each bit that was sent. In the notebook, each <code>TODO</code> is followed by a cell that checks what you wrote.</p>
+<div class="timeline" role="img" aria-label="Timing of the session: Viterbi live 10 minutes, part A 15, part B 35, part C 15, part D 15">
+<div style="flex:10"><b>live</b>10′</div><div style="flex:15"><b>A</b>15′</div><div class="is-main" style="flex:35"><b>B</b>35′</div><div style="flex:15"><b>C</b>15′</div><div style="flex:15"><b>D</b>15′</div>
+</div>
+<p class="timeline-cap">The 90 minutes of the session. Part B, your own Viterbi decoder, is the heart of it.</p>
+<ol class="levels">
+<li class="level">
+  <span class="level-part">Part A · 15 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lv-j"><circle cx="24" cy="24" r="19"/></clipPath></defs><circle cx="24" cy="24" r="19" class="pl-body"/><g clip-path="url(#lv-j)"><path d="M0 14.5h48M0 22h48M0 32h48" class="pl-band"/><ellipse cx="31" cy="27.2" rx="4.6" ry="2.7" class="pl-accent"/></g><circle cx="24" cy="24" r="19" class="pl-rim"/></svg>
+  <span class="level-name">Jupiter</span></div>
+  <div class="level-meter"><span style="width:100%"></span></div>
+  <span class="level-db">\(E_b/N_0\) = 6 dB</span>
+  <p><strong>The \((7,4)\) Hamming code.</strong> You write its ML decoder from the LLRs, with the rule (1.6).</p>
+  <p class="level-q">What are the sizes of the LLRs worth?</p>
+</li>
+<li class="level">
+  <span class="level-part">Part B · 35 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="22" ry="6.5" transform="rotate(-20 24 24)" class="pl-ring"/><circle cx="24" cy="24" r="12.5" class="pl-body"/><circle cx="24" cy="24" r="12.5" class="pl-rim"/><path d="M3.33 31.52A22 6.5 -20 0 0 44.67 16.48" class="pl-ring"/></svg>
+  <span class="level-name">Saturn</span></div>
+  <div class="level-meter"><span style="width:63%"></span></div>
+  <span class="level-db">\(E_b/N_0\) = 4 dB</span>
+  <p><strong>The \((7,5)_8\) code.</strong> You write your own Viterbi decoder, and test it on the example of Section 3.5.</p>
+  <p class="level-q">What does a trellis buy?</p>
+</li>
+<li class="level">
+  <span class="level-part">Part C · 15 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lv-n"><circle cx="24" cy="24" r="16"/></clipPath></defs><circle cx="24" cy="24" r="16" class="pl-body"/><g clip-path="url(#lv-n)"><path d="M4 19c12 4 28 4 40 0M4 30c12 4 28 4 40 0" class="pl-band"/></g><circle cx="24" cy="24" r="16" class="pl-rim pl-rim-accent"/></svg>
+  <span class="level-name">Neptune</span></div>
+  <div class="level-meter"><span style="width:50%"></span></div>
+  <span class="level-db">\(E_b/N_0\) = 3 dB</span>
+  <p><strong>The \((171,133)_8\) code.</strong> The same decoder, now with 64 states.</p>
+  <p class="level-q">What do more states buy?</p>
+</li>
+<li class="level is-optional">
+  <span class="level-part">Part E · optional</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 45L41 3" class="pl-ray"/><circle cx="27.6" cy="19.6" r="3" class="pl-accent"/></svg>
+  <span class="level-name">Beyond</span></div>
+  <div class="level-meter"><span style="width:35%"></span></div>
+  <span class="level-db">\(E_b/N_0\) = 1.5 dB</span>
+  <p><strong>An LDPC code.</strong> You complete the message-passing decoder of Section 2.7.</p>
+  <p class="level-q">How close to the limit can a code work?</p>
+</li>
+</ol>
+<p class="timeline-cap">The bar under each name is the energy received per bit, compared with Jupiter.</p>
+<p><strong>Part D, 15 minutes: the numbers.</strong> Three pictures are three points. In part D you measure the error rate of every decoder at every \(E_b/N_0\), you draw the bound <a href="lecture-3.html#eq-3-5">(3.5)</a> of the notes on top, and you read the gain of each idea in dB.</p>
+<h3 class="cn-h cn-l1" id="cn-4"><span class="cn-num">4</span> What you hand in</h3>
+<p>Parts A, B and C are required. The last cell of part C prints your <strong>mission report</strong>: the number of wrong bits left in each of your three pictures. Its last line is what you hand in.</p>
+<h3 class="cn-h cn-l1" id="cn-5"><span class="cn-num">5</span> After the session</h3>
+<p>The notebook goes on, for those who want more. None of it is required.</p>
+<ul class="tex-list">
+<li><strong>Beyond Neptune.</strong> At 1.5 dB the \((171,133)_8\) code fails. An LDPC code of length 9216 does not, once you have completed its decoder.</li>
+<li><strong>Puncturing.</strong> The probe leaves out one coded bit in four, and your Viterbi decoder still works: find down to which level.</li>
+<li><strong>A receiver with three levels.</strong> Keep the sign of an LLR only when it is large enough, and erase the bit otherwise: where is the best threshold?</li>
+<li><strong>Your own picture.</strong> Send it through the probe at the level you like, and decode it.</li>
+<li><strong>What Voyager really did.</strong> Between Jupiter and Neptune the received power fell a lot. Count the dB, and where they were found again.</li>
+</ul>
+<div class="cn-box cn-box-plain"><div class="tex-block">
+<p><strong>The real mission.</strong> The two Voyager probes left Earth in 1977. They flew past Jupiter in 1979 and Saturn in 1980 and 1981, and Voyager 2 went on to Uranus in 1986 and Neptune in 1989. Their pictures came back protected by a convolutional code of rate 1/2 and constraint length 7, the size of the \((171,133)_8\) code, and were decoded on the ground by a maximum-likelihood decoder: the algorithm that Viterbi had published in 1967. Between Jupiter and Neptune the bit rate went down from 115.2 to 21.6 kbit/s.</p>
+<p>The numbers of this session, the levels of 6, 4 and 3 dB and the pictures of 192 × 192 pixels, are those of an exercise, not those of Voyager.</p>
+</div></div>

@@ -7,7 +7,8 @@ Inputs, all in src/:
   course.json        course data and the 19 sessions, in teaching order.
                      A session gets its own page once "online": true and "content" is set.
   content/<id>.py    content of one page: summary, files, contents, quiz, exercises
-                     (and, for TDs and TPs, links to the interactive pages). "notes_html" names
+                     (and, for TDs and TPs, links to the interactive pages; "bundle" offers
+                     several files as one zip, see make_bundle). "notes_html" names
                      the web version of the notes, content/<id>-notes.html, made from the LaTeX
                      source by tools/notes2html.py; its drawings are in figures/.
   assets/widgets/    the interactive illustrations of the notes and of the exercises: <name>.js and
@@ -19,7 +20,7 @@ The design follows the site of "Elements of Information Theory"
 (https://mention-ice.github.io/information-theory/), in the Mention ICE palette.
 docs/ is generated: do not edit it by hand.
 """
-import base64, datetime, hashlib, heapq, html, json, math, os, random, re, shutil, sys
+import base64, datetime, hashlib, heapq, html, json, math, os, random, re, shutil, sys, zipfile
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -377,7 +378,7 @@ def build_session(C, s, prev, nxt):
             o += '  <div class="summary cn-summary"><h3 class="minor">' + P.get("summary_title", "Summary") + '</h3><ul class="tex-list">' + "".join(f"<li>{x}</li>" for x in P["summary"]) + "</ul></div>\n"
         if P.get("files"):
             btns = []
-            for f in P["files"]:
+            for f in ([P["bundle"]] if P.get("bundle") else []) + P["files"]:
                 fp = os.path.join(SRC, f["path"])
                 ext = os.path.splitext(fp)[1].lstrip(".").upper()
                 kind = {"IPYNB": "NB"}.get(ext, ext)
@@ -457,9 +458,39 @@ def build_session(C, s, prev, nxt):
     return o
 
 
+def make_bundle(P):
+    """A page with "bundle": {"path": "files/x.zip", "name": ..., "folder": ..., "members": [paths]} offers
+    its files as one zip. The zip is written in src/files (and committed); it is rewritten only when a
+    member has changed, so that a build does not touch it otherwise."""
+    B = P.get("bundle")
+    if not B:
+        return
+    out = os.path.join(SRC, B["path"])
+    want = {}
+    for m in B["members"]:
+        with open(os.path.join(SRC, m), "rb") as f:
+            want[B["folder"] + "/" + os.path.basename(m)] = f.read()
+    if os.path.exists(out):
+        try:
+            with zipfile.ZipFile(out) as z:
+                if {n: z.read(n) for n in z.namelist()} == want:
+                    return
+        except zipfile.BadZipFile:
+            pass
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in sorted(want):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, want[name])
+
+
 def main():
     with open(os.path.join(SRC, "course.json"), encoding="utf-8") as f:
         C = json.load(f)
+    for s in C["sessions"]:
+        if has_page(s):
+            make_bundle(load_content(s))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))

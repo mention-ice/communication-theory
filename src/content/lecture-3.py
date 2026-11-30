@@ -1,0 +1,70 @@
+# Content of the Lecture 3 page. Run by build.py (it only reads the PAGE dict).
+# Math is MathJax: inline \( \), display \[ \]. Only standard LaTeX and the macros of build.py are used.
+# Source: the Lecture 3 notes cours3.tex of 30 November 2026 (not in this repository: it holds the answers).
+# The web version of the notes, content/lecture-3-notes.html, comes from src/tools/notes2html.py with
+# src/tools/lecture-3-widgets.json: the encoder widget c3-encoder in Section 3.2, and the widget
+# tp1-viterbi ("Viterbi live", shared with the TP1 page) in Sections 3.5 and 3.6.
+PAGE = {
+ "summary": [
+  r"Lecture 2 ended on a wall: on a general channel, ML decoding of a linear code compares \(2^k\) costs. A convolutional encoder is a shift register with \(K-1\) bits of memory: each message bit that enters gives two coded bits, two sums of the last \(K\) message bits. Terminated by \(K-1\) zeros, it gives a linear code with \(n = 2(k+K-1)\), for any \(k\).",
+  r"The state of the encoder is the content of its register, the last \(K-1\) message bits. The trellis draws the \(2^{K-1}\) states at each time and the moves between them: the codewords are the paths from \(00\) to \(00\).",
+  r"With the rule (1.6) of Lecture 1, the cost of a codeword is a sum of branch costs: each bit of a branch that contradicts the hard decision costs its reliability \(|L_i|\). ML decoding is the search for the cheapest path through the trellis.",
+  r"The Viterbi algorithm keeps one survivor per state: add, compare, select, \(\Gamma_l(s') = \min_{s:\,s\to s'}\bigl(\Gamma_{l-1}(s)+\mu_l(s,s')\bigr)\), then trace back. It is exact ML, at about \(2^K\) operations per message bit, where brute force computes \(2^k\) costs.",
+  r"One algorithm, three channels: only the numbers change. Hamming distances on the BSC, weights \(0\) and \(\infty\) (or \(1\)) on the BEC, weights \(|L_i|\) on a general channel.",
+  r"The errors of the decoder are detours away from the sent path. The free distance \(d_{\mathrm{free}}\) is the smallest weight of a detour, and \(P_b\le\sum_wc_w\beta^w\) for every \(k\). The \((7,5)_8\) code has \(d_{\mathrm{free}} = 5\); the \((171,133)_8\) code of Wi-Fi has \(d_{\mathrm{free}} = 10\), an asymptotic gain of \(7\) dB.",
+ ],
+ "files": [
+  {"path": "files/lecture-3-notes.pdf", "name": "Lecture notes"},
+ ],
+ "notes_html": "content/lecture-3-notes.html",
+ "contents": [
+  ["3.1", "The encoder: a shift register"],
+  ["3.2", "States and the trellis"],
+  ["3.3", "ML decoding is a shortest path"],
+  ["3.4", "One algorithm, three channels"],
+  ["3.5", "A worked example"],
+  ["3.6", "Free distance and error events"],
+ ],
+ "quiz": [
+  {"q": r"A convolutional code of rate \(1/2\) with constraint length \(K = 7\) is terminated. How long is the codeword of a message of \(k = 100\) bits?",
+   "opts": [r"\(200\) bits", r"\(206\) bits", r"\(212\) bits", r"\(214\) bits"], "key": "C"},
+  {"q": r"How many states does the trellis of the \((171,133)_8\) code have? Its constraint length is \(K = 7\).",
+   "opts": [r"\(7\)", r"\(64\)", r"\(128\)", r"\(133\)"], "key": "B"},
+  {"q": r"The encoder of the \((7,5)_8\) code is in the state \(s_{l-1} = 10\), and the bit \(u_l = 1\) enters. What does it emit, and where does it go?",
+   "opts": [r"it emits \(01\) and goes to the state \(11\)", r"it emits \(10\) and goes to the state \(11\)", r"it emits \(01\) and goes to the state \(01\)", r"it emits \(10\) and goes to the state \(01\)"], "key": "A"},
+  {"q": r"A terminated convolutional code carries \(k\) message bits. How many paths go through its trellis, from the state \(00\) at time \(0\) to the state \(00\) at the last time?",
+   "opts": [r"\(2^{K-1}\)", r"\(k+K-1\)", r"\(2^{k+K-1}\)", r"\(2^k\)"], "key": "D"},
+  {"q": r"What is the number \(\Gamma_l(s)\) that the Viterbi algorithm computes?",
+   "opts": ["the cost of the sent path up to time \\(l\\)", r"the smallest cost of a path from \(00\) at time \(0\) to \(s\) at time \(l\)", r"the number of paths that reach \(s\) at time \(l\)", r"the probability that the encoder is in the state \(s\) at time \(l\)"], "key": "B"},
+  {"q": "On the BSC, the cost of a branch can be taken as…",
+   "opts": ["the number of its coded bits that differ from the received pair", "the number of ones among its coded bits", r"\(\ln\frac{1-\delta}{\delta}\), the same for every branch", r"\(0\) for a branch of input \(0\), and \(1\) for a branch of input \(1\)"], "key": "A"},
+  {"q": r"On the BEC, with the weight \(1\) for the unerased bits, a section receives the pair \(?1\). What are the costs of the branch with the coded bits \(10\) and of the branch with the coded bits \(01\)?",
+   "opts": [r"\(0\) and \(1\)", r"\(1\) and \(1\)", r"\(1\) and \(0\)", r"\(2\) and \(0\)"], "key": "C"},
+  {"q": "In a state, the two arriving branches give the same sum. What does the Viterbi decoder do?",
+   "opts": ["it keeps either one: the two paths to this state cost the same", "it keeps both, and from now on it follows two survivors in this state", "it stops and declares a decoding failure", r"it keeps the branch of input \(0\), which is the more likely"], "key": "A"},
+  {"q": r"A message of \(k\) bits is decoded with the Viterbi algorithm, for a code of constraint length \(K\). The number of operations grows like…",
+   "opts": [r"\(2^k\)", r"\(k^2\)", r"\(k\,K\)", r"\(k\,2^K\)"], "key": "D"},
+  {"q": r"The terminated \((7,5)_8\) code has minimum distance \(d = d_{\mathrm{free}} = 5\). On the BSC, how many flips is the decoder sure to correct, wherever they fall?",
+   "opts": [r"\(1\)", r"\(2\)", r"\(3\)", r"\(5\)"], "key": "B"},
+  {"q": r"A long message is sent with the \((7,5)_8\) code on the BSC, and the channel flips three bits. The Viterbi decoder…",
+   "opts": [r"always corrects them, since \(d_{\mathrm{free}} = 5\)", "never corrects them", "can be fooled only if they fall close together, among the positions where a detour differs from the sent path", "can be fooled only if they fall in the tail"], "key": "C"},
+  {"q": r"The \((171,133)_8\) code has the rate \(1/2\) and \(d_{\mathrm{free}} = 10\). What is its asymptotic coding gain \(10\log_{10}(R\,d_{\mathrm{free}})\)?",
+   "opts": [r"\(3\) dB", r"\(5\) dB", r"\(10\) dB", r"\(7\) dB"], "key": "D"},
+ ],
+ "exercises": [
+  {"title": "The encoder",
+   "body": r"<p>(a) Encode \(u^3 = 110\) with the \((7,5)_8\) code, tail included, and give the sequence of states. (b) Check the result with the generator matrix \(G\) of Section 3.1. (c) Give \(n\) and the rate for \(k = 3\) and for \(k = 1000\). (d) The same message is encoded with the \((171,133)_8\) code: how many tail bits are there, and how long is the codeword?</p>"},
+  {"title": r"The detours of the \((7,5)_8\) code",
+   "body": r"""<p>(a) Draw the state diagram of the \((7,5)_8\) code with the weight of each branch. Which branch, other than the loop at \(00\), has weight \(0\)? (b) List the detours of weight \(5\), \(6\) and \(7\), with their messages. (c) Show that the message of a detour starts with \(1\), ends with \(00\), and contains no other two consecutive zeros. Deduce that \(2^{i-1}\) detours have a message with \(i\) ones. (d) Show that such a detour has weight \(i+4\). <em>Hint: in the state diagram, follow the branches between the first one and the last one.</em> (e) Deduce \(a_w\) and \(c_w\), the bound <a href="#eq-3-5">(3.5)</a>, and \(P_e\le k\,\beta^5/(1-2\beta)\). (f) Evaluate <a href="#eq-3-5">(3.5)</a> on the BSC\((0.01)\), on the BEC\((0.1)\), and in the Gaussian example at \(E_b/N_0 = 6\) dB; there, compare with the bound \(e^{-E_b/N_0}\) for a bit sent without coding.</p>"""},
+  {"title": "Viterbi on the BEC",
+   "body": r"""<p>The codeword \(x^{12}\) of Section 3.5 is sent on the BEC. (a) Decode \(y^{12} = \mathord{?}1\ 1\mathord{?}\ 0\mathord{?}\ \mathord{?}1\ 0\mathord{?}\ 1\mathord{?}\) with the Viterbi algorithm, with the weight \(1\) for the unerased bits. How many erasures are corrected? Compare with the guarantee of Lecture 1. (b) Decode \(y^{12} = 11\ \mathord{?}\mathord{?}\ \mathord{?}0\ \mathord{?}\mathord{?}\ 01\ 11\). Show that two paths have the cost \(0\), and find the detour that separates them. (c) Show that on the BEC, ML decoding has a tie if and only if the erased positions contain all the ones of a nonzero codeword, and compare with Section 2.6 of Lecture 2.</p>"""},
+  {"title": "One received word, three decoders",
+   "body": r"""<p>Six message bits and the tail \(00\) are sent with the \((7,5)_8\) code on a general channel. The receiver multiplies the LLRs by a positive constant and rounds them to integers:</p><div class="math-display">\[L^{16} = (-4,-3\ \mid\ -2,3\ \mid\ 4,2\ \mid\ 3,-3\ \mid\ -1,3\ \mid\ -1,1\ \mid\ -1,-6\ \mid\ 4,-1),\]</div><p>one pair per section. (a) Take the hard decisions and decode them as on the BSC, with Hamming costs. (b) Erase the bits with \(|L_i|\le 1\) and decode as on the BEC, with the weight \(1\) for the other bits. (c) Decode with the costs \(|L_i|\). (d) The message was \(101110\). Which decoders are right? How many hard decisions are wrong, and why does (a) fail although \(d_{\mathrm{free}} = 5\)?</p>"""},
+  {"title": "The trellis of a block code",
+   "body": r"""<p>Let \(H\) be a parity-check matrix of a linear \((n,k)\) code, with columns \(h_1,\ldots,h_n\). For a sequence \(x^n\), the <em>partial syndrome</em> at time \(i\) is \(\sigma_i = \sum_{j=1}^{i}x_j\,h_j^{\mathsf T}\), a row of \(n-k\) bits, with \(\sigma_0 = 0\). (a) Show that \(x^n\) is a codeword if and only if \(\sigma_n = 0\). Deduce a trellis with one section per bit, whose paths from \(0\) to \(0\) are the codewords. (b) For the \((7,4)\) Hamming code of Lecture 2, keep only the states that can be reached from \(0\) at time \(0\) and from which \(0\) can be reached at time \(7\). Show that there are \(1,2,4,4,8,4,2,1\) of them at the times \(0\) to \(7\). (c) Decode \(L^7 = (-0.4,\,-2,\,-3.6,\,6.8,\,1.2,\,-6.4,\,4.4)\) with the Viterbi algorithm on this trellis, and compare with the \(16\) costs of Lecture 2. (d) Show that the trellis of an \((n,k)\) code never needs more than \(2^{\min(k,n-k)}\) states at a given time. Why is this of no use for a long code?</p>"""},
+  {"title": "A catastrophic encoder",
+   "body": r"""<p>The encoder with the generators \((6,5)_8\) has \(K = 3\): \(x_{2l-1} = u_l+u_{l-1}\) and \(x_{2l} = u_l+u_{l-2}\). (a) Draw its state diagram, with the weight of each branch, and find a loop of weight \(0\) other than the loop at \(00\). (b) Show that \(d_{\mathrm{free}} = 4\), and that for every \(m\ge 2\), the message made of \(m\) ones, then \(00\), has a codeword of weight \(6\). (c) The message \(0^k\) is sent on the BSC. Show that \(4\) flips are enough for a codeword with \(m\) wrong message bits to be nearer to \(y^n\) than the sent codeword, for every \(m\ge 2\). What does this do to the bound <a href="#eq-3-4">(3.4)</a>? (d) Show that in the state diagram of the \((7,5)_8\) code, every cycle other than the loop at \(00\) has a positive weight.</p>"""},
+  {"title": "Puncturing",
+   "body": r"""<p>The \((7,5)_8\) code is punctured to the rate \(2/3\): in the even sections, the second coded bit \(x_{2l}\) is not sent. (a) What is sent for \(u^4 = 1011\) and its tail? (b) Find a detour whose sent bits have weight \(3\). (c) The free distance of the punctured code is \(3\). Give \(R\,d_{\mathrm{free}}\) and the asymptotic coding gain, and compare with the code before puncturing. (d) How does the receiver decode with the Viterbi decoder of the code of rate \(1/2\)?</p>"""},
+ ],
+}

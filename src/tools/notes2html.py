@@ -10,10 +10,13 @@ converted by pdftocairo). The .tex sources stay out of this repository: they con
 Only the text before "\\section*{Exercises}" is converted (the exercises are in content/lecture-N.py).
 The converter knows the macros and environments of the notes (notes_preamble.tex): sections,
 \\paragraph, \\textbf, \\emph, \\newword, \\footnote, \\ref, \\eqref, equation, \\[ \\], center,
-tikzpicture, tabular, itemize, blockgraybox, blockwhitebox, proof, example, remark.
+tikzpicture, tabular (with \\multicolumn), itemize, enumerate, blockgraybox, blockwhitebox, proof,
+example, remark.
 Interactive illustrations are placed with lines "%web: <widget> [args]" in the source, or with the
 optional widgets.json, a list of {"after": "<text of the source>", "widget": "<name>", "args": "..."}:
-the widget goes after the paragraph or block that contains that text.
+the widget goes after the paragraph that contains that text, or, with "end": "<text>", after the next
+occurrence of that text (the end of a box). An entry {"figure": n, "scale": 1.4} draws the n-th TikZ
+drawing larger on the page.
 """
 import hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -83,6 +86,7 @@ class Converter:
         self.eq = 0
         self.thm = 0            # shared counter of examples and remarks
         self.figures = []
+        self.scales = {}        # number of a TikZ drawing -> scale on the page
         self.tikz_src = []      # TikZ code, protected before the math
 
     # ---------------------------------------------------------------- pass 1: numbers of labels
@@ -150,8 +154,8 @@ class Converter:
         with open(out) as f:
             head = f.read(600)
         m = re.search(r'width="([\d.]+)(pt)?"', head)
-        w = round(float(m.group(1)) * 1.33) if m else 400
         n = len(self.figures)
+        w = round(float(m.group(1)) * 1.33 * self.scales.get(n, 1)) if m else 400
         return ('<div class="tex-center"><figure class="tikz"><img src="figures/%s" alt="Drawing %d of the notes" '
                 'style="width:%dpx"></figure></div>' % (name, n, w))
 
@@ -302,9 +306,23 @@ class Converter:
                 if top and rows: rows[-1][1] = True
                 pending_top = pending_top or top
                 continue
-            cells = [self.inline(c) for c in r.split("&")]
-            tds = "".join('<td class="al-%s%s">%s</td>' % ({"l": "left", "c": "center", "r": "right"}[cols[i]],
-                                                          " br" if bars[i] and i < len(cols) - 1 else "", c) for i, c in enumerate(cells))
+            tds, i = "", 0
+            for c in r.split("&"):
+                # \multicolumn{n}{spec}{text}: one cell over n columns, with its own alignment and bar
+                mc = re.match(r"\s*\\multicolumn\{(\d+)\}\{([^}]*)\}", c)
+                if mc:
+                    span = int(mc.group(1))
+                    text, _ = braced(c, mc.end())
+                    al = [ch for ch in mc.group(2) if ch in "lcr"][0]
+                    bar = mc.group(2).rstrip().endswith("|")
+                    tds += '<td colspan="%d" class="al-%s%s">%s</td>' % (
+                        span, {"l": "left", "c": "center", "r": "right"}[al],
+                        " br" if bar and i + span < len(cols) else "", self.inline(text))
+                    i += span
+                else:
+                    tds += '<td class="al-%s%s">%s</td>' % ({"l": "left", "c": "center", "r": "right"}[cols[i]],
+                                                           " br" if bars[i] and i < len(cols) - 1 else "", self.inline(c))
+                    i += 1
             rows.append([tds, False, top or pending_top])
             pending_top = False
         h = []
@@ -320,8 +338,11 @@ class Converter:
 def main():
     tex_path, lec = sys.argv[1], int(sys.argv[2])
     widgets = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else []
+    scales = {w["figure"]: w["scale"] for w in widgets if "figure" in w}
     raw = open(tex_path, encoding="latin1").read()
     for w in widgets:
+        if "figure" in w:
+            continue
         k = raw.find(w["after"])
         if k < 0:
             sys.exit("widget anchor not found: " + w["after"])
@@ -349,6 +370,7 @@ def main():
         if f.startswith(prefix + "-"):
             os.remove(os.path.join(figdir, f))
     c = Converter(lec, figdir, prefix)
+    c.scales = scales
     c.number_labels(s)
     s = c.protect_tikz(s)
     s = c.protect_all_math(s)

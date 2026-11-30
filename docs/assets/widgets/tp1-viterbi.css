@@ -1,0 +1,40 @@
+/* TP1, "Viterbi live": the Viterbi algorithm on the trellis of the (7,5) code (tp1-viterbi.js) */
+.vl-lead { margin: 0 0 0.8rem; }
+.vl-where { color: var(--ink-3); }
+.vl-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.3rem; }
+.vl-fig svg { min-width: 640px; max-width: 860px; }
+.vl .front { fill: var(--signal-soft); }
+.vl .bg { stroke: var(--rule-strong); stroke-width: 1; fill: none; }
+.vl .sent { stroke: var(--ok); stroke-width: 11; stroke-linecap: round; stroke-opacity: 0.2; fill: none; }
+.vl .surv { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.vl .trunk { stroke: var(--signal); stroke-width: 3.4; stroke-linecap: round; fill: none; }
+.vl .trunk.wrong { stroke: var(--bad); }
+.vl .is-new { animation: vl-in 0.35s ease-out; }
+@keyframes vl-in { from { stroke-opacity: 0; } to { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vl .is-new { animation: none; } }
+.vl .node { fill: var(--sheet); stroke: var(--rule-strong); stroke-width: 1.2; }
+.vl .node.is-on { stroke: var(--ink-3); }
+.vl .node.is-front { stroke: var(--signal); stroke-width: 2; }
+.vl .cost { font-size: 13.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.vl .cost-f { font-size: 11.5px; paint-order: stroke; stroke: var(--sheet); stroke-width: 3.5px; stroke-linejoin: round; }
+.vl .ybit { font-size: 17px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.vl .ybit-s { font-size: 10px; fill: var(--ink-2); }
+.vl .ybit.is-flip, .vl .ybit-s.is-flip { fill: var(--bad); font-weight: 700; }
+.vl .hit { fill: transparent; cursor: pointer; outline: none; }
+.vl .hit:hover, .vl .hit:focus-visible { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 1; }
+.vl .bar { fill: var(--ink-3); fill-opacity: 0.55; }
+.vl .bar.is-bad { fill: var(--bad); fill-opacity: 1; }
+.vl .ubit { font-size: 12.5px; fill: var(--ink); }
+.vl .ubit.is-tail { fill: var(--ink-3); }
+.vl .ubit.is-dec { font-weight: 700; fill: var(--signal); }
+.vl .ubit.is-dec.is-flip { fill: var(--bad); }
+.vl-table caption { caption-side: top; text-align: left; font: 400 0.72rem/1.3 var(--mono); color: var(--ink-3); padding-bottom: 0.3rem; }
+.vl-table td:first-child { font-weight: 700; }
+.vl-table td.vl-none { color: var(--ink-3); }
+.vl-key { display: inline-block; width: 1.5rem; height: 0; vertical-align: middle; border-top: 2px solid var(--ink); margin-right: 0.15rem; }
+.vl-key-sent { border-top: 9px solid var(--ok); opacity: 0.25; border-radius: 4px; }
+.vl-key-trunk { border-top: 3.5px solid var(--signal); }
+.vl-key-wrong { border-top: 3.5px solid var(--bad); }
+.vl .cw-stats dd.cw-bad { color: var(--bad); }
+.vl .cw-stats dd.cw-ok { color: var(--ok); }
+.vl-table th { white-space: nowrap; }

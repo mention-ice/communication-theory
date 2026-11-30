@@ -653,7 +653,7 @@ ol.tex-list > li::before {
 .enum-upper-roman.enum-rparen > li::before { content: counter(tl, upper-roman) ")"; }
 
 .tex-center { text-align: center; }
-.tex-center .table-wrap { display: flex; justify-content: center; }
+/* a table is centred by its own auto margins; when it is wider than a phone, it starts at the left edge and scrolls */
 .tex-quote { margin-left: 1.5em; color: var(--ink-2); }
 .tex-block > * + *, .tex-center > * + *, .tex-quote > * + * { margin-top: 0.6em; }
 .tex-h { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; margin-top: 0.4em; }
@@ -769,6 +769,34 @@ figure.tikz img { display: inline-block; max-width: 100%; height: auto; }
 .cn-footnotes { margin-top: 2rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink-2); padding-left: 1.4rem; }
 .cn-footnotes a { color: var(--signal); text-decoration: none; }
 
+/* TP pages: the levels of a mission and the timing of a session (content/tp-1-notes.html) */
+.levels { list-style: none; margin: 0.9rem 0 0.3rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; }
+.level { border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--sheet); padding: 0.8rem 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.level.is-optional { border-style: dashed; background: transparent; }
+.level-head { display: flex; align-items: center; gap: 0.6rem; }
+.level-head svg { width: 46px; height: 46px; flex: none; }
+.level-part { display: block; font: 700 0.7rem/1.25 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--signal); }
+.level-name { display: block; font: 600 1.15rem/1.2 var(--serif); color: var(--ink); }
+.level-meter { height: 6px; border-radius: 3px; background: var(--band); overflow: hidden; }
+.level-meter span { display: block; height: 100%; background: var(--signal); border-radius: 3px; }
+.level-db { font-size: 0.86rem; color: var(--ink-2); }
+.level p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
+.level p strong { color: var(--ink); }
+.level p.level-q { margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rule); font-style: italic; color: var(--ink); }
+.level .pl-body { fill: var(--band); }
+.level .pl-rim { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+.level .pl-rim-accent { stroke: var(--signal); }
+.level .pl-band { fill: none; stroke: var(--ink-3); stroke-opacity: 0.4; stroke-width: 2.6; }
+.level .pl-accent { fill: var(--signal); }
+.level .pl-ring { fill: none; stroke: var(--signal); stroke-width: 1.8; stroke-linecap: round; }
+.level .pl-ray { fill: none; stroke: var(--ink-3); stroke-opacity: 0.35; stroke-width: 7; stroke-linecap: round; }
+.timeline { display: flex; gap: 3px; margin: 0.9rem 0 0; }
+.timeline > div { min-width: 0; padding: 0.45rem 0.2rem; border-radius: 6px; background: var(--band); text-align: center; font: 400 0.74rem/1.3 var(--mono); color: var(--ink-2); }
+.timeline > div b { display: block; font-size: 0.86rem; color: var(--ink); }
+.timeline > div.is-main { background: var(--signal); color: var(--on-accent); }
+.timeline > div.is-main b { color: var(--on-accent); }
+.cnotes .timeline-cap { margin-top: 0.35rem; font-size: 0.85rem; color: var(--ink-3); }
+
 /* interactive illustrations of the Communication Theory notes (assets/widgets/c1-*.js) */
 .cw-title { font: 700 0.72rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); margin: 0 0 0.6rem; }
 .cw-controls { display: flex; flex-wrap: wrap; gap: 0.55rem 1.3rem; align-items: center; margin-bottom: 0.7rem; }
@@ -784,6 +812,8 @@ figure.tikz img { display: inline-block; max-width: 100%; height: auto; }
 .cw-btn.cw-primary { background: var(--signal); border-color: var(--signal); color: var(--on-accent); }
 .cw-btn.cw-primary:hover { filter: brightness(1.08); color: var(--on-accent); }
 .cw-btn:focus-visible, .cw-toggle button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.cw-btn:disabled, .cw-btn:disabled:hover { opacity: 0.4; cursor: default; filter: none; }
+.cw-btn:not(.cw-primary):disabled:hover { border-color: var(--rule-strong); color: var(--ink); }
 .cw-figure svg { display: block; width: 100%; height: auto; margin: 0 auto; touch-action: pan-y; }
 .cw-figure svg.cw-drag-y { touch-action: none; }
 .cw-figure svg { -webkit-user-select: none; user-select: none; }

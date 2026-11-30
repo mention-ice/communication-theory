@@ -76,14 +76,20 @@
       "kind": "lecture",
       "label": "Lecture 3",
       "part": "coding",
-      "title": "Convolutional codes, Viterbi algorithm"
+      "title": "Convolutional codes and the Viterbi algorithm",
+      "online": true,
+      "content": "content/lecture-3.py",
+      "opens_at": "2026-12-01T09:45:00+01:00"
     },
     {
       "id": "tp-1",
       "kind": "tp",
       "label": "TP1",
       "part": "coding",
-      "title": "Your own Hamming and Viterbi decoders"
+      "title": "Your own Hamming and Viterbi decoders",
+      "online": true,
+      "content": "content/tp-1.py",
+      "opens_at": "2026-12-01T09:45:00+01:00"
     },
     {
       "id": "lecture-4",
