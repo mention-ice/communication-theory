@@ -1,0 +1,78 @@
+<!-- Written by hand for TP2 (not generated). The widget is the script tp2-scratch.js of the widgets folder: a real QR code
+     to paint on. The classes levels, level, timeline and qr-* are in style.css ("TP pages"). -->
+<h3 class="cn-h cn-l1" id="cn-1"><span class="cn-num">1</span> Before the session</h3>
+<ul class="tex-list">
+<li>Bring a laptop with Python 3, <code>numpy</code> and <code>matplotlib</code>, and Jupyter or VS Code to open a notebook. Bring your phone too: its camera is part of the session.</li>
+<li>Download the zip above and unpack it: the notebook and the two Python files must stay in the same folder. Open the notebook and run its first cell. If it draws the three damaged codes, you are ready.</li>
+<li>Read again Sections 4.2 to 4.6 of the <a href="files/lecture-4-notes.pdf">Lecture 4 notes</a>, above all the remark on the fields with \(2^m\) elements in Section 4.2, Lagrange's formula (4.3) in Section 4.5, and the decoder of Section 4.6. The notebook follows them line by line and with the same letters: the message polynomial \(f\), the points \(z_i\), the error locator \(E\) and the polynomial \(Q\), \(t\) errors and \(s\) erasures.</li>
+</ul>
+<h3 class="cn-h cn-l1" id="cn-2"><span class="cn-num">2</span> Scratch a QR code (5 minutes)</h3>
+<p>Before you write a decoder, watch one work. The code below is a real QR code of the text in its box: point your phone at it. Then paint on it with your finger or the mouse, and point your phone again. After every stroke the page reads the modules as a reader does, and says what a phone will do. There is nothing to compute here: paint, point, and look. Do it before the session, or in its first minutes.</p>
+<div class="widget" data-widget="tp2-scratch" data-args=""><noscript><p class="hint">Turn on JavaScript to paint on the code.</p></noscript></div>
+<p><strong>Four things to look at.</strong></p>
+<ol class="tex-list enum-decimal enum-dot">
+<li><strong>How much can it take?</strong> Paint until the page says that a phone cannot read the code any more. Does your phone agree? Clean the code, and stop one stroke earlier.</li>
+<li><strong>Specks or a blob.</strong> Clean the code and add specks, five at a time, until it is lost. How many modules did that take? Clean it again and paint one blob of as many modules. Which of the two costs more bytes?</li>
+<li><strong>Hidden or seen.</strong> Paint a stroke that the phone cannot read, then switch the paint from hidden to seen. How do the bars change, and which of the two readers reads more?</li>
+<li><strong>The price of protection.</strong> Go from level H down to level L. What happens to the size of the code, and to the paint that it survives? Tap the bar of a block: where are its bytes?</li>
+</ol>
+<h3 class="cn-h cn-l1" id="cn-3"><span class="cn-num">3</span> The mission, part by part</h3>
+<p>Each level is the picture of a damaged code, and each part of the notebook builds the decoder that reads it. In the notebook, each <code>TODO</code> is followed by a cell that checks what you wrote: it prints <code>OK</code>, or <code>NOT YET</code> and what is still wrong.</p>
+<p>The three codes are real QR codes, of 25 and 41 modules a side. The library of the session turns the modules into bytes and the bytes into modules; the bytes are yours. A block of \(n\) bytes is a codeword of <span class="nw">RS\((n,k)\)</span> in the sense of Lecture 4: the values of a polynomial \(f\) of degree less than \(k\) at \(n\) points \(z_i\), which are powers of \(\omega\) here, and its first \(k\) bytes carry the text.</p>
+<div class="timeline" role="img" aria-label="Timing of the session: warm-up 5 minutes, part A 25 minutes, part B 30, part C 20, and part D, optional">
+<div style="flex:6"><b>W</b>5′</div><div style="flex:25"><b>A</b>25′</div><div class="is-main" style="flex:30"><b>B</b>30′</div><div style="flex:20"><b>C</b>20′</div><div class="is-optional" style="flex:9"><b>D</b>opt.</div>
+</div>
+<p class="timeline-cap">The 90 minutes of the session. The warm-up (W) finds the format of a code among 32 codewords of 15 bits, as in Lecture 1. Part B, your own Berlekamp&ndash;Welch decoder against the decoder of your phone, is the heart of the session. Part D is optional.</p>
+<ol class="levels">
+<li class="level">
+  <span class="level-part">Part A · 25 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="tp2-torn"><path d="M18 4H44V36L41.6 37.2L41 40.1L38.2 40.6L36.4 44H4V22L6.6 20.4L7.4 17.2L10.4 15.8L11.3 12.4L14.2 11.2L15 7.6L17.1 6.6Z"/></clipPath></defs><path d="M18 4H44V36L41.6 37.2L41 40.1L38.2 40.6L36.4 44H4V22L6.6 20.4L7.4 17.2L10.4 15.8L11.3 12.4L14.2 11.2L15 7.6L17.1 6.6Z" class="qr-paper"/><path d="M4 4h4v4h-4zM16 4h4v4h-4zM28 4h4v4h-4zM4 8h12v4h-12zM24 8h4v4h-4zM4 12h8v4h-8zM16 12h24v4h-24zM20 16h8v4h-8zM4 20h16v4h-16zM24 20h4v4h-4zM32 20h4v4h-4zM4 24h8v4h-8zM16 24h4v4h-4zM24 24h8v4h-8zM40 24h4v4h-4zM4 28h8v4h-8zM20 28h16v4h-16zM40 28h4v4h-4zM8 32h8v4h-8zM20 32h4v4h-4zM28 32h16v4h-16zM12 36h4v4h-4zM20 36h8v4h-8zM36 36h4v4h-4zM4 40h8v4h-8zM16 40h16v4h-16zM36 40h4v4h-4z" class="qr-mod" clip-path="url(#tp2-torn)"/><path d="M18 4H44V36L41.6 37.2L41 40.1L38.2 40.6L36.4 44H4V22L6.6 20.4L7.4 17.2L10.4 15.8L11.3 12.4L14.2 11.2L15 7.6L17.1 6.6Z" class="qr-edge"/></svg>
+  <span class="level-name">The torn ticket</span></div>
+  <div class="level-meter"><span style="width:33%"></span></div>
+  <span class="level-db">33% of the code torn off</span>
+  <p><strong>One block of <span class="nw">RS\((44,16)\)</span>.</strong> You build the field \(\FF_{256}\) of QR codes, encode with Horner's rule, and read the ticket with erasures, by Lagrange's formula (Section 4.5). Then your functions write a QR code of your own, for your phone to read.</p>
+  <p class="level-q">The tear took every byte of the text. Where is the text?</p>
+</li>
+<li class="level">
+  <span class="level-part">Part B · 30 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" class="qr-paper"/><path d="M16 4h4v4h-4zM24 4h4v4h-4zM32 4h12v4h-12zM4 8h16v4h-16zM24 8h4v4h-4zM36 8h8v4h-8zM24 12h4v4h-4zM32 12h4v4h-4zM4 16h8v4h-8zM24 16h4v4h-4zM32 16h12v4h-12zM8 20h20v4h-20zM36 20h8v4h-8zM4 24h8v4h-8zM20 24h8v4h-8zM40 24h4v4h-4zM20 28h4v4h-4zM28 28h12v4h-12zM32 32h4v4h-4zM40 32h4v4h-4zM4 36h16v4h-16zM28 36h8v4h-8zM40 36h4v4h-4zM12 40h8v4h-8zM24 40h8v4h-8z" class="qr-mod"/><path d="M16.5 19.5C18.5 13.5 27 12.5 32.5 15.5C37.5 18.5 38.5 25.5 35.5 31C32.5 36.5 24.5 38 19.5 35C14.5 32 14.5 25.5 16.5 19.5Z" class="qr-stain"/><circle cx="37.5" cy="10.5" r="2.3" class="qr-stain qr-drop"/><circle cx="11" cy="38.5" r="1.6" class="qr-stain qr-drop"/></svg>
+  <span class="level-name">The coffee stain</span></div>
+  <div class="level-meter"><span style="width:33%"></span></div>
+  <span class="level-db">33% of the code stained</span>
+  <p><strong>The same code, and no module is missing.</strong> Where the coffee darkened a white module, the byte is wrong. You write the Berlekamp&ndash;Welch decoder of Section 4.6, then you measure the decoder of your phone.</p>
+  <p class="level-q">How many wrong bytes can your phone stand?</p>
+</li>
+<li class="level">
+  <span class="level-part">Part C · 20 min</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="2" width="32" height="44" class="qr-paper"/><path d="M32 2h8v4h-8zM20 6h12v4h-12zM8 10h12v4h-12zM28 10h4v4h-4zM36 10h4v4h-4zM12 14h8v4h-8zM24 14h8v4h-8zM8 18h4v4h-4zM24 18h4v4h-4zM12 22h24v4h-24zM8 26h4v4h-4zM16 26h8v4h-8zM32 26h4v4h-4zM12 30h4v4h-4zM20 30h4v4h-4zM32 30h4v4h-4zM8 34h4v4h-4zM16 34h12v4h-12zM32 34h4v4h-4zM16 38h8v4h-8zM32 38h4v4h-4zM16 42h4v4h-4zM24 42h8v4h-8z" class="qr-mod"/><path d="M8 18.5C14 16 20 21 26 18.5S36 14.5 40 16.5V27.5C35 26 31 30.5 25.5 29.5S14 26 8 29Z" class="qr-scratch"/></svg>
+  <span class="level-name">The scratched sticker</span></div>
+  <div class="level-meter"><span style="width:27%"></span></div>
+  <span class="level-db">27% of the code scratched</span>
+  <p><strong>Four blocks of <span class="nw">RS\((43,15)\)</span>, interleaved.</strong> A broad scratch, and some dirt that nobody sees. You decode errors and erasures together, \(2t+s\le n-k\), and undo the interleaving.</p>
+  <p class="level-q">What does spreading the bytes buy?</p>
+</li>
+<li class="level is-optional">
+  <span class="level-part">Part D · optional</span>
+  <div class="level-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" class="qr-paper"/><path d="M4 4h12v4h-12zM20 4h12v4h-12zM36 4h4v4h-4zM8 8h4v4h-4zM16 8h8v4h-8zM28 8h8v4h-8zM40 8h4v4h-4zM4 12h12v4h-12zM20 12h8v4h-8zM4 16h8v4h-8zM20 16h4v4h-4zM36 16h4v4h-4zM8 20h4v4h-4zM16 20h20v4h-20zM20 24h8v4h-8zM40 24h4v4h-4zM4 28h4v4h-4zM20 28h8v4h-8zM40 28h4v4h-4zM4 32h4v4h-4zM12 32h4v4h-4zM24 32h8v4h-8zM36 32h8v4h-8zM4 36h4v4h-4zM28 36h8v4h-8zM4 40h12v4h-12zM32 40h4v4h-4z" class="qr-mod"/><rect x="13" y="13" width="22" height="22" class="qr-logo-bg"/><path d="M24 31.5L17.2 24.6A4.3 4.3 0 0 1 24 19.6A4.3 4.3 0 0 1 30.8 24.6Z" class="qr-logo"/></svg>
+  <span class="level-name">The logo contest</span></div>
+  <div class="level-meter"><span style="width:6%"></span></div>
+  <span class="level-db">6% of the code under a logo, to start</span>
+  <p><strong>Your own code, with a logo in the middle.</strong> A logo is damage that the designer adds on purpose, counting on the code to repair it.</p>
+  <p class="level-q">How large a logo does your phone still read?</p>
+</li>
+</ol>
+<p class="timeline-cap">The bar under each name is the share of the code that is damaged.</p>
+<h3 class="cn-h cn-l1" id="cn-4"><span class="cn-num">4</span> What you hand in</h3>
+<p>The warm-up and parts A and B are required. The last cell of part B prints your <strong>mission report</strong>: whether your own multiplication of \(\FF_{256}\) passed its check, the format that you found, the codewords of the ticket and of the stain, the number of wrong bytes that your phone corrected, and the text of your own code. Its last line, which begins with <code>TP2 mission report</code>, is what you hand in. If you finish part C, the cell of level 3 prints the report again with the sticker: hand in that line instead.</p>
+<h3 class="cn-h cn-l1" id="cn-5"><span class="cn-num">5</span> After the session</h3>
+<p>The notebook goes on, for those who want more. None of it is required.</p>
+<ul class="tex-list">
+<li><strong>The logo contest.</strong> If you did not reach part D: put a logo on your own code and find the largest one that your phone still reads, at the four levels of protection.</li>
+<li><strong>Voyager 2.</strong> From Uranus on, the pictures of Voyager 2 came back protected by <span class="nw">RS\((255,223)\)</span> around a convolutional code like the \((171,133)_8\) code of TP1 (Section 4.7 of the notes). Why do bytes suit the errors that a Viterbi decoder makes? Exercise 4.8 (b).</li>
+<li><strong>The cost.</strong> Time your Berlekamp&ndash;Welch decoder on <span class="nw">RS\((255,223)\)</span> with 16 errors. Gaussian elimination takes about \(n^3\) operations; the decoders inside real readers take about \(n\,t\) (Section 4.6).</li>
+</ul>
+<div class="cn-box cn-box-plain"><div class="tex-block">
+<p><strong>Real QR codes.</strong> QR codes were invented in 1994 at Denso Wave, in Japan, to follow car parts through factories; Reed and Solomon published their codes in 1960. The smallest code, version 1, has 21 modules a side, and the largest, version 40, has 177. Three big squares in the corners show the camera where the code is, and most bytes are printed as blocks of \(2\times4\) modules.</p>
+<p>The bytes are the field \(\FF_{256}\) with the rule \(\omega^8=\omega^4+\omega^3+\omega^2+1\) (0x11D). Four levels of protection, L, M, Q and H, repair about 7, 15, 25 and 30% of the bytes. Level H pays for it with a rate of about 0.35: version 1-H carries 9 bytes of data in 26, and version 40-H, 1276 in 3706.</p>
+<p>The standard writes its Reed&ndash;Solomon codes in another form than Lecture 4: the data bytes are sent as they are, followed by \(n-k\) check bytes, the remainder of a division by a <em>generator polynomial</em> whose roots are \(1,\omega,\ldots,\omega^{n-k-1}\). The codewords are those of Lecture 4, up to a known constant on each byte: the notebook says which. The decoders inside phones avoid Gaussian elimination and run faster, but the budget is the same, \(2t+s\le n-k\).</p>
+</div></div>
