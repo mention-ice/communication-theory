@@ -53,7 +53,7 @@ PAGE = {
    "body": r"""<p><strong>Aim:</strong> see how the decoder finds the message and the wrong symbol together, by solving linear equations, and what it does when too many symbols are wrong.</p>
 <p>Take RS\((4,2)\) over \(\FF_7\), so that \(t=1\): in step 1, \(E(z)=e_0+z\) and \(Q(z)=q_0+q_1z+q_2z^2\). The message \(u^2=(3,2)\), that is, \(f(z)=3+2z\), gives the codeword \(x^4=(5,0,2,4)\).</p>
 <p>(a) The channel changes the third symbol: \(y^4=(5,0,6,4)\). Write the error locator \(E_0\) and \(Q_0=fE_0\), and check the four equations \(Q_0(i)=y_i\,E_0(i)\), \(i=1,\ldots,4\), the third one included.</p>
-<p>(b) The receiver does not know where the error is. Write the four equations (4.4) for the unknowns \(e_0\), \(q_0\), \(q_1\), \(q_2\), and solve them. <em>Hint</em>: subtract them two by two to remove \(q_0\).</p>
+<p>(b) The receiver does not know where the error is. Write the four equations (4.4) for the unknowns \(e_0\), \(q_0\), \(q_1\), \(q_2\), and solve them. <em>Hint</em>: put the terms in \(e_0\) on the left, and remove \(q_0\), then \(q_1\), then \(q_2\) (Gaussian elimination).</p>
 <p>(c) Divide \(Q\) by \(E\). What is the message? Which symbol was wrong, and what was its value?</p>
 <p>(d) Nothing is wrong: \(y^4=x^4\). Check that \(E(z)=z+e_0\) and \(Q=fE\) solve the four equations for every \(e_0\in\FF_7\). What does the decoder return? Does the root of \(E\) point at a wrong symbol?</p>
 <p>(e) Two symbols are wrong. For \(y^4=(4,0,3,4)\), step 1 gives \(E(z)=z+3\) and \(Q(z)=3+3z+3z^2\); for \(y^4=(5,0,6,1)\), it gives \(E(z)=z+1\) and \(Q(z)=5+2z+3z^2\). Check one equation of each, finish the decoding, and compare with \(x^4\).</p>""",
@@ -63,22 +63,25 @@ PAGE = {
 <p>The four equations, left side \(Q_0(i)\), right side \(y_i\,E_0(i)\):</p>
 <div class="math-display">\[ \begin{array}{c|c|c} i &amp; Q_0(i) &amp; y_i\,E_0(i)\\ \hline 1 &amp; 11=4 &amp; 5\cdot5=25=4\\ 2 &amp; 21=0 &amp; 0\cdot6=0\\ 3 &amp; 35=0 &amp; 6\cdot0=0\\ 4 &amp; 53=4 &amp; 4\cdot8=32=4 \end{array} \]</div>
 <p>At the three correct positions \(y_i=f(i)\), so the two sides are equal whatever \(E\) is. At the wrong position, \(y_3=6\ne f(3)=2\), but \(E_0(3)=0\) makes both sides \(0\): the error locator switches off the equation of the wrong symbol. That is why \((Q_0,E_0)\) is a solution, although the receiver knows neither of them.</p>
-<p>(b) The equation of the point \(i\) is \(Q(i)=y_i\,(e_0+i)\):</p>
-<div class="math-display">\[ \begin{array}{ll} i=1: & q_0+q_1+q_2=5+5e_0\\ i=2: & q_0+2q_1+4q_2=0\\ i=3: & q_0+3q_1+2q_2=4+6e_0\\ i=4: & q_0+4q_1+2q_2=2+4e_0 \end{array} \]</div>
-<p>(with \(y_3\cdot3=18=4\) and \(y_4\cdot4=16=2\)): four linear equations for four unknowns. Subtract them to remove \(q_0\).</p>
-<p>The point \(4\) minus the point \(3\): \(q_1=-2-2e_0=5+5e_0\).</p>
-<p>The point \(3\) minus the point \(2\): \(q_1-2q_2=4+6e_0\), so \(2q_2=q_1-4-6e_0=1-e_0\), and \(q_2=4\,(1-e_0)=4+3e_0\).</p>
-<p>The point \(1\) minus the point \(2\): \(-q_1-3q_2=5+5e_0\). With the two previous lines, the left side is</p>
-<div class="math-display">\[ \begin{aligned} -q_1-3q_2&amp;=-5-5e_0-12-9e_0\\ &amp;=-17-14e_0=4, \end{aligned} \]</div>
-<p>since \(14=0\) and \(-17=-21+4\). So \(4=5+5e_0\), \(5e_0=-1=6\), and \(e_0=6\cdot5^{-1}=6\cdot3=18=4\).</p>
-<p>Then \(q_1=5+20=25=4\), \(q_2=4+12=16=2\), and the point \(2\) gives \(q_0=-2q_1-4q_2=-16=5\). Check with the point \(1\): \(5+4+2=11=4\) and \(5+5e_0=25=4\). So</p>
+<p>(b) The equation of the point \(i\) is \(Q(i)=y_i\,(e_0+i)\), that is, \(q_0+i\,q_1+i^2q_2-y_i\,e_0=i\,y_i\), with the four unknowns on the left. With \(-5=2\), \(-6=1\), \(-4=3\), and \(3\cdot6=18=4\), \(4\cdot4=16=2\):</p>
+<div class="math-display">\[ \begin{array}{ll} i=1: & q_0+q_1+q_2+2e_0=5\\ i=2: & q_0+2q_1+4q_2=0\\ i=3: & q_0+3q_1+2q_2+e_0=4\\ i=4: & q_0+4q_1+2q_2+3e_0=2 \end{array} \]</div>
+<p>Four linear equations for four unknowns: Gaussian elimination, in \(\FF_7\). Write the coefficients of \(q_0\), \(q_1\), \(q_2\), \(e_0\) and the right side, one row per equation:</p>
+<div class="math-display">\[ \left[\begin{array}{cccc|c} 1&amp;1&amp;1&amp;2&amp;5\\ 1&amp;2&amp;4&amp;0&amp;0\\ 1&amp;3&amp;2&amp;1&amp;4\\ 1&amp;4&amp;2&amp;3&amp;2 \end{array}\right] \]</div>
+<p>Rows 2, 3 and 4 minus row 1 remove \(q_0\):</p>
+<div class="math-display">\[ \left[\begin{array}{cccc|c} 1&amp;1&amp;1&amp;2&amp;5\\ 0&amp;1&amp;3&amp;5&amp;2\\ 0&amp;2&amp;1&amp;6&amp;6\\ 0&amp;3&amp;1&amp;1&amp;4 \end{array}\right] \]</div>
+<p>Row 3 minus \(2\times\) row 2 and row 4 minus \(3\times\) row 2 remove \(q_1\). For instance, row 3 minus \(2\times\) row 2 is</p>
+<div class="math-display">\[ \begin{aligned} &amp;(0,\ 2-2,\ 1-6,\ 6-10\mid 6-4)\\ &amp;=(0,\ 0,\ 2,\ 3\mid 2): \end{aligned} \]</div>
+<div class="math-display">\[ \left[\begin{array}{cccc|c} 1&amp;1&amp;1&amp;2&amp;5\\ 0&amp;1&amp;3&amp;5&amp;2\\ 0&amp;0&amp;2&amp;3&amp;2\\ 0&amp;0&amp;6&amp;0&amp;5 \end{array}\right] \]</div>
+<p>Row 4 minus \(3\times\) row 3 removes \(q_2\):</p>
+<div class="math-display">\[ \left[\begin{array}{cccc|c} 1&amp;1&amp;1&amp;2&amp;5\\ 0&amp;1&amp;3&amp;5&amp;2\\ 0&amp;0&amp;2&amp;3&amp;2\\ 0&amp;0&amp;0&amp;5&amp;6 \end{array}\right] \]</div>
+<p>The last row reads \(5e_0=6\), so \(e_0=6\cdot5^{-1}=6\cdot3=18=4\). Then, going up: row 3 gives \(2q_2=2-3\cdot4=-10=4\), so \(q_2=2\); row 2 gives \(q_1=2-3\cdot2-5\cdot4=-24=4\); row 1 gives \(q_0=5-4-2-2\cdot4=-9=5\). So</p>
 <div class="math-display">\[ E(z)=z+4,\quad Q(z)=5+4z+2z^2 : \]</div>
-<p>the pair \((Q_0,E_0)\) of (a), and the only solution, since \(e_0\) was forced. The receiver has found it from \(y^4\) alone.</p>
+<p>the pair \((Q_0,E_0)\) of (a), and the only solution, since the four pivots \(1,1,2,5\) are not \(0\). The receiver has found it from \(y^4\) alone. The row operations depend only on the points \(z_i\): for another received word, the same operations apply, and only the last two columns change.</p>
 <p>(c) The division of \(Q\) by \(E\) is exact:</p>
 <div class="math-display">\[ \begin{aligned} Q(z)&amp;=2z^2+4z+5\\ &amp;=(z+4)(2z+3), \end{aligned} \]</div>
 <p>since \((z+4)(2z+3)=2z^2+11z+12\). So \(\hat f(z)=3+2z\), and the message is \((3,2)\). The root of \(E\) is \(z=-4=3\): the third symbol was wrong, and its value is \(\hat f(3)=9=2\).</p>
 <p>Why the root of \(E\) points at the error: with \(Q=\hat fE\), the equations read \(E(i)\,\bigl(\hat f(i)-y_i\bigr)=0\). Wherever \(E(i)\ne0\), \(y_i=\hat f(i)\): the symbol agrees with the decoded codeword. With at most \(t\) errors, that codeword is the one sent, so the symbol is correct: only at a root of \(E\) can a symbol be wrong. With more errors, this fails, as (e) shows.</p>
-<p>(d) With \(y_i=x_i=f(i)\), the pair \(E(z)=z+e_0\), \(Q=fE\) gives \(Q(i)=f(i)\,(i+e_0)=y_i\,E(i)\) at every point: it is a solution for each of the \(7\) values of \(e_0\). The solution is not unique, but every one gives the same quotient \(Q/E=f\): the decoder returns the right message, \((3,2)\), whatever \(e_0\) the elimination picks. The root of \(E\) is \(-e_0\); for \(e_0=3,4,5,6\) it is one of the positions \(4,3,2,1\), whose symbol is correct. A root of \(E\) only says that a symbol <em>may</em> be wrong; with at most \(t\) errors, the positions where \(E\ne0\) are surely right. This is the remark after the proposition of Section 4.6: \(E\) need not be \(E_0\), but the quotient is \(f\).</p>
+<p>(d) With \(y_i=x_i=f(i)\), the pair \(E(z)=z+e_0\), \(Q=fE\) gives \(Q(i)=f(i)\,(i+e_0)=y_i\,E(i)\) at every point: it is a solution for each of the \(7\) values of \(e_0\). The solution is not unique, but every one gives the same quotient \(Q/E=f\): the decoder returns the right message, \((3,2)\), whatever \(e_0\) the elimination picks. (The elimination of (b), with the column of \(e_0\) now \((2,0,5,3)\) and the right side \((5,0,6,2)\), ends with the row \(0=0\): \(e_0\) is free.) The root of \(E\) is \(-e_0\); for \(e_0=3,4,5,6\) it is one of the positions \(4,3,2,1\), whose symbol is correct. A root of \(E\) only says that a symbol <em>may</em> be wrong; with at most \(t\) errors, the positions where \(E\ne0\) are surely right. This is the remark after the proposition of Section 4.6: \(E\) need not be \(E_0\), but the quotient is \(f\).</p>
 <p>(e) \(y^4=(4,0,3,4)\): the symbols \(1\) and \(3\) are wrong. Check the point \(1\): \(Q(1)=3+3+3=9=2\) and \(y_1E(1)=4\cdot4=16=2\). Division:</p>
 <div class="math-display">\[ \begin{aligned} Q(z)&amp;=3z^2+3z+3\\ &amp;=(z+3)(3z+1), \end{aligned} \]</div>
 <p>since \((z+3)(3z+1)=3z^2+10z+3\). The division is exact, \(\hat f(z)=1+3z\): the decoder returns the message \((1,3)\), whose codeword is \((4,0,3,6)\). The root of \(E\) is \(z=-3=4\), so the decoder changes the fourth symbol, which was right, and the symbols \(1\) and \(3\), where \(E\ne0\), are wrong: with more than \(t\) errors, \(E(i)\ne0\) only says that \(y_i\) agrees with the decoded codeword. The message is wrong, and the decoder cannot see it: \(y^4\) is at distance \(1\) from \((4,0,3,6)\) and at distance \(2\) from \(x^4\), so any decoder that corrects one error returns this codeword.</p>
