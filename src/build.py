@@ -432,7 +432,10 @@ def build_session(C, s, prev, nxt):
             t_open = datetime.datetime.fromisoformat(lock)
             locked = datetime.datetime.now(datetime.timezone.utc) < t_open
             when = f"{t_open.day} {t_open.strftime('%B')} at {t_open:%H:%M}"
-        o += f'<section class="block" id="exercises" aria-labelledby="exo-h">\n  <div class="block-head"><h2 id="exo-h">Exercises</h2><p class="block-sub">{len(E)} problems</p></div>\n  <ol class="problems">\n'
+        o += f'<section class="block" id="exercises" aria-labelledby="exo-h">\n  <div class="block-head"><h2 id="exo-h">Exercises</h2><p class="block-sub">{len(E)} problems</p></div>\n'
+        if P.get("exercises_intro"):   # a sentence that holds for all the exercises (Lecture 4: the evaluation points)
+            o += f'  <p class="exo-intro">{P["exercises_intro"]}</p>\n'
+        o += '  <ol class="problems">\n'
         for k, e in enumerate(E, 1):
             sol = ""
             if e.get("solution") and locked:

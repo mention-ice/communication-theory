@@ -96,14 +96,21 @@
       "kind": "lecture",
       "label": "Lecture 4",
       "part": "coding",
-      "title": "Reed–Solomon codes"
+      "title": "Reed–Solomon codes",
+      "online": true,
+      "content": "content/lecture-4.py",
+      "opens_at": "2026-12-08T09:45:00+01:00"
     },
     {
       "id": "td-2",
       "kind": "td",
       "label": "TD2",
       "part": "coding",
-      "title": "Viterbi by hand, Berlekamp–Welch over GF(7)"
+      "title": "Berlekamp–Welch and Viterbi by hand",
+      "online": true,
+      "content": "content/td-2.py",
+      "opens_at": "2026-12-08T09:45:00+01:00",
+      "solutions_after": "2026-12-08T12:00:00+01:00"
     },
     {
       "id": "lecture-5",

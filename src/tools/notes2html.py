@@ -185,6 +185,8 @@ class Converter:
         s = re.sub(r"\b[Ee]xercise %d\.(\d+)" % self.lec, lambda m: '<a href="#p%s">%s</a>' % (m.group(1), m.group(0)), s)
         s = re.sub(r"\\label\{[^}]*\}", "", s)
         s = re.sub(r"\\needspace\{[^}]*\}", "", s)
+        s = re.sub(r"\\q?quad\b\s*", " ", s)   # spacing in text mode (Lecture 4: text beside a table)
+        s = re.sub(r"\\\\\s*", "<br>", s)   # a line break in text (Lecture 4: the decoder box)
         s = s.replace("``", "\u201c").replace("''", "\u201d").replace("---", "\u2014").replace("--", "\u2013")
         s = re.sub(r"(?<=\w)'", "\u2019", s)
         s = s.replace("~", "\u00a0").replace("\\,", "\u2009").replace("\\ ", " ").replace("\\&", "&amp;")
