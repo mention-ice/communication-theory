@@ -162,22 +162,70 @@ def opening(s):
 
 GATE_JS = ('<script>(function () {\n'
            '  var g = document.currentScript.previousElementSibling, t = Date.parse(g.getAttribute("data-open"));\n'
-           '  if (Date.now() >= t) {\n'
+           '  if (Date.now() >= t%s) {\n'
            '    var b = window.atob(g.getAttribute("data-enc")), u = new Uint8Array(b.length);\n'
            '    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);\n'
            '    g.outerHTML = new TextDecoder().decode(u);\n'
            '  } else {\n'
            '    window.setInterval(function () { if (Date.now() >= t) window.location.reload(); }, 20000);\n'
            '  }\n'
-           '})();</script>\n')
+           '%s})();</script>\n')
+
+# A page with "preview_hash" in course.json (the SHA-256 of a key that is not in this repository) also opens
+# before its time for a reader who comes once with #key=<the key> in the address: the key is then kept in the
+# browser (localStorage), so that the page stays open there. The check must be done while the page loads,
+# hence a small SHA-256 written out here (crypto.subtle only answers later).
+GATE_KEY_TEST = ' || invited(g.getAttribute("data-key"))'
+GATE_KEY_JS = ('  function sha256(s) {\n'
+               '    var K = [' + ",".join(str(int((p ** (1 / 3) % 1) * 2 ** 32)) for p in
+                                           [n for n in range(2, 312) if all(n % d for d in range(2, int(n ** 0.5) + 1))]) + '];\n'
+               '    var H = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225];\n'
+               '    var m = [], n = s.length, i, j, w = [], a, x, y, v, e;\n'
+               '    for (i = 0; i < n; i++) m[i >> 2] |= (s.charCodeAt(i) & 255) << (24 - 8 * (i % 4));\n'
+               '    m[n >> 2] |= 128 << (24 - 8 * (n % 4));\n'
+               '    var words = ((n + 8) >> 6) * 16 + 16;\n'
+               '    for (i = 0; i < words; i++) m[i] = m[i] | 0;\n'
+               '    m[words - 1] = n * 8;\n'
+               '    function r(z, k) { return (z >>> k) | (z << (32 - k)); }\n'
+               '    for (i = 0; i < words; i += 16) {\n'
+               '      v = H.slice(0);\n'
+               '      for (j = 0; j < 64; j++) {\n'
+               '        if (j < 16) w[j] = m[i + j];\n'
+               '        else { x = w[j - 15]; y = w[j - 2];\n'
+               '          w[j] = (w[j - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + w[j - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) | 0; }\n'
+               '        a = v[0]; e = v[4];\n'
+               '        x = (v[7] + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & v[5]) ^ (~e & v[6])) + K[j] + w[j]) | 0;\n'
+               '        y = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & v[1]) ^ (a & v[2]) ^ (v[1] & v[2]))) | 0;\n'
+               '        v = [(x + y) | 0, a, v[1], v[2], (v[3] + x) | 0, e, v[5], v[6]];\n'
+               '      }\n'
+               '      for (j = 0; j < 8; j++) H[j] = (H[j] + v[j]) | 0;\n'
+               '    }\n'
+               '    for (x = "", j = 0; j < 8; j++) x += ("0000000" + (H[j] >>> 0).toString(16)).slice(-8);\n'
+               '    return x;\n'
+               '  }\n'
+               '  function invited(h) {\n'
+               '    if (!h) return false;\n'
+               '    var c = [], m = /[#&]key=([^&]+)/.exec(window.location.hash), i;\n'
+               '    if (m) c.push(m[1]);\n'
+               '    try { c.push(window.localStorage.getItem("preview-key:" + h)); } catch (e) {}\n'
+               '    for (i = 0; i < c.length; i++) {\n'
+               '      if (c[i] && sha256(c[i]) === h) {\n'
+               '        try { window.localStorage.setItem("preview-key:" + h, c[i]); } catch (e) {}\n'
+               '        return true;\n'
+               '      }\n'
+               '    }\n'
+               '    return false;\n'
+               '  }\n')
 
 
-def gate(inner, at, label):
+def gate(inner, at, label, key_hash=None):
     """The content of a page that is not open yet: base64 until the time "at", put in place by the inline
-    script while the page loads (before MathJax, site.js and the widgets run); an open page reloads itself."""
+    script while the page loads (before MathJax, site.js and the widgets run); an open page reloads itself.
+    With key_hash, the page also opens for a reader who has the preview key (see GATE_KEY_JS)."""
     enc = base64.b64encode(inner.encode()).decode()
-    return (f'<div class="gate" data-open="{at}" data-enc="{enc}"><p class="gate-msg">This page opens on {label}.</p></div>\n'
-            + GATE_JS)
+    key = f' data-key="{key_hash}"' if key_hash else ""
+    return (f'<div class="gate" data-open="{at}"{key} data-enc="{enc}"><p class="gate-msg">This page opens on {label}.</p></div>\n'
+            + GATE_JS % ((GATE_KEY_TEST, GATE_KEY_JS) if key_hash else ("", "")))
 
 
 def load_content(s):
@@ -452,7 +500,7 @@ def build_session(C, s, prev, nxt):
         o += "  </ol>\n</section>\n"
     gated = opening(s)
     if gated:
-        o = o[:start] + gate(o[start:], *gated)
+        o = o[:start] + gate(o[start:], *gated, s.get("preview_hash"))
     pv = f'<a href="{prev["id"]}.html"><span class="dir">&larr; {esc(prev["label"])}</span><span class="ttl">{esc(prev["title"])}</span></a>' if prev else "<span></span>"
     nx = f'<a class="next" href="{nxt["id"]}.html"><span class="dir">{esc(nxt["label"])} &rarr;</span><span class="ttl">{esc(nxt["title"])}</span></a>' if nxt else ""
     if prev or nxt:

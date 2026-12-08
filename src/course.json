@@ -126,7 +126,9 @@
       "part": "coding",
       "title": "Reed–Solomon and a QR code to scratch",
       "online": true,
-      "content": "content/tp-2.py"
+      "content": "content/tp-2.py",
+      "opens_at": "2026-12-10T00:00:00+01:00",
+      "preview_hash": "719d597d580f52002d265b2fe253a4c974f7728f25127bb7574e396948358c8b"
     },
     {
       "id": "lecture-6",
