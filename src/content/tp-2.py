@@ -5,6 +5,8 @@
 # build.py packs the three files into files/tp2_mission.zip ("bundle") whenever one of them changes.
 # The body of the page, content/tp-2-notes.html, is written by hand; "Scratch the QR" is the widget tp2-scratch:
 # a real QR code (the writer of tp2_lib.py in JavaScript) to paint on, with a phone as the judge.
+# Section 3, "What is where on a QR code" (the plans of versions 2-H and 6-H, the format and its code), is generated
+# from tp2_lib.py: it says nothing that a question of the notebook asks.
 # Letters of Lecture 4: the message polynomial f, the points z_i, the error locator E, the polynomial Q, t errors,
 # s erasures, 2t + s <= n - k. The page gives no answer to a question of the notebook.
 PAGE = {
@@ -26,8 +28,9 @@ PAGE = {
  "contents": [
   ["1", "Before the session"],
   ["2", "Scratch a QR code (5 minutes)"],
-  ["3", "The mission, part by part"],
-  ["4", "What you hand in"],
-  ["5", "After the session"],
+  ["3", "What is where on a QR code"],
+  ["4", "The mission, part by part"],
+  ["5", "What you hand in"],
+  ["6", "After the session"],
  ],
 }
