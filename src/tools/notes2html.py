@@ -247,6 +247,14 @@ class Converter:
                 mt = re.fullmatch(r"@@T(\d+)@@", inner)
                 if mt:
                     out.append(self.tikz(self.tikz_src[int(mt.group(1))]))
+                elif "@@T" in inner:
+                    # a drawing followed by its caption, written in \small (Lecture 5)
+                    for k, piece in enumerate(re.split(r"@@T(\d+)@@", inner)):
+                        if k % 2:
+                            out.append(self.tikz(self.tikz_src[int(piece)]))
+                        elif piece.strip():
+                            cap = re.sub(r"^\\small\b\s*", "", piece.strip())
+                            out.append('<p class="tex-caption">%s</p>' % self.inline(cap))
                 else:
                     out.append('<div class="tex-center">%s</div>' % self.blocks(inner))
             elif env == "tabular":
@@ -281,7 +289,12 @@ class Converter:
                 cls = "tex-list" if env == "itemize" else "tex-list enum-decimal enum-dot"
                 # display math inside an item stays in the item, as its own block
                 items = [re.sub(r"\n?@@D(@@M\d+@@)\n?", r" \1 ", x) for x in items]
-                out.append('<%s class="%s">%s</%s>' % (tag, cls, "".join("<li>%s</li>" % self.inline(x) for x in items), tag))
+                def li(x):
+                    ml = re.match(r"\s*\[([^\]]*)\]", x)   # \item[(a)]: the label replaces the bullet (Lecture 5)
+                    if ml:
+                        return '<li class="own-label"><span class="item-label">%s</span> %s</li>' % (self.inline(ml.group(1)), self.inline(x[ml.end():]))
+                    return "<li>%s</li>" % self.inline(x)
+                out.append('<%s class="%s">%s</%s>' % (tag, cls, "".join(li(x) for x in items), tag))
             else:
                 sys.exit("unknown environment " + env)
         return "\n".join(x for x in out if x)
@@ -365,6 +378,7 @@ def main():
     s = re.sub(r"\{\\let\\thefootnote\\relax\\footnotetext\{.*?\}\}", "", s)
     s = re.sub(r"\\needspace\{[^}]*\}", "", s)
     s = re.sub(r"\\renewcommand\{\\arraystretch\}\{[^}]*\}", "", s)
+    s = re.sub(r"\\mbox\{(\$[^$]*\$)\}", r"\1", s)   # a formula kept on one line in the PDF (Lecture 5)
     figdir = os.path.join(SRC, "figures")
     os.makedirs(figdir, exist_ok=True)
     prefix = "lecture-%d" % lec
