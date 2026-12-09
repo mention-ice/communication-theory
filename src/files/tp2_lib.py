@@ -181,7 +181,8 @@ class Field:
 
     # --- linear equations ---------------------------------------------------
     def solve(self, A, b):
-        """One solution v of A v = b (Gauss-Jordan elimination; the free unknowns are set to 0), or None."""
+        """One solution of the linear equations with matrix A and right-hand side b, or None if there is none
+        (Gauss-Jordan elimination; the free unknowns are set to 0)."""
         _todo(A, 'the matrix A')
         _todo(b, 'the right-hand side b')
         A, b = _i(A), _i(b).ravel()
