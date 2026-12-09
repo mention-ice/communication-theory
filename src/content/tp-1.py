@@ -1,7 +1,7 @@
 # Content of the TP1 page. Run by build.py (it only reads the PAGE dict).
 # Math is MathJax: inline \( \), display \[ \].
 # The notebook, tp1_lib.py and tp1_data.py come from coding/tp1/mission/ of the project files (built by
-# teacher/build_nb.py and teacher/make_data.py there); the solution notebook is not in this repository.
+# teacher/build_nb.py and teacher/make_data.py there), and so does the solution notebook, offered from 9 December 2026.
 # build.py packs the three files into files/tp1_mission.zip ("bundle") whenever one of them changes.
 # The body of the page, content/tp-1-notes.html, is written by hand; "Viterbi live" is the widget
 # tp1-viterbi (also in Sections 3.5 and 3.6 of the Lecture 3 page).
@@ -19,6 +19,7 @@ PAGE = {
   {"path": "files/tp1_mission_student.ipynb", "name": "Notebook"},
   {"path": "files/tp1_lib.py", "name": "tp1_lib.py"},
   {"path": "files/tp1_data.py", "name": "tp1_data.py (recordings)"},
+  {"path": "files/tp1_mission_solution.ipynb", "name": "Solution notebook, with its outputs"},
  ],
  "notes_html": "content/tp-1-notes.html",
  "contents": [
