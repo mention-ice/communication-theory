@@ -15,6 +15,9 @@
 <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <script defer src="assets/site.js"></script>
 <script defer src="https://bit2noisy-telemetry.sheng-yang-e9e.workers.dev/v.js" data-site="course"></script>
+<script defer src="assets/widgets/c5-alias.js"></script>
+<script defer src="assets/widgets/c5-fourier.js"></script>
+<script defer src="assets/widgets/c5-sinc.js"></script>
 </head>
 <body>
 <canvas id="bitfield" aria-hidden="true"></canvas>
@@ -115,6 +118,7 @@
 <div class="math-display">\[a_k=\langle x,\phi_k\rangle=\frac{1}{\sqrt T}\int_{-T/2}^{T/2}x(t)\,e^{-j2\pi kt/T}\,\mathrm{d}t
   \qquad\text{and}\qquad \|x\|^2=\sum_{k\in\mathbb{Z}}|a_k|^2 .\]</div></div></div>
 <p>The <strong class="newword">Fourier coefficient</strong> of \(x\) at the frequency \(k/T\) is the mean of \(x(t)\,e^{-j2\pi kt/T}\) over the interval, that is \(a_k/\sqrt T\). The frequencies of a signal of duration \(T\) are spaced by \(1/T\).</p>
+<div class="widget" data-widget="c5-fourier" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
 <p><strong>Fourier transform.</strong> The <strong class="newword">Fourier transform</strong> of a signal \(x\) and the inverse transform are</p>
 <div class="math-display" id="eq-5-6">\[\hat x(f):=\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t,
   \qquad
@@ -149,6 +153,7 @@
 <p><em>Step 4: at every time.</em> Since \(a_k\psi_k(t)=x(kT)\,\mathrm{sinc}(\frac tT-k)\), \(x_n(t)\) is the sum <a href="#eq-5-10">(5.10)</a> limited to \(|k|\le n\). The signal \(x-x_n\) is band-limited, so the bound that follows <a href="#eq-5-9">(5.9)</a> gives \(|x(t)-x_n(t)|\le\sqrt W\,\|\hat x-\hat x_n\|\to0\), for every \(t\). This is (c).</p></div>
 <div class="tex-center"><figure class="tikz"><img src="figures/lecture-5-d053285069f0b26cd4e8.svg" alt="Drawing 4 of the notes" style="width:456px"></figure></div>
 <p>In the picture, each sample carries its own \(\mathrm{sinc}\) (thin lines), and the signal is their sum (thick line). At the time \(kT\) all the other terms vanish, since \(\mathrm{sinc}\) is zero at the nonzero integers.</p>
+<div class="widget" data-widget="c5-sinc" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
 <p><strong>Sampling faster.</strong> If \(T&lt;1/W\), the signal is also band-limited to the wider band \([-\frac{1}{2T},\frac{1}{2T}]\), and the theorem applies with \(1/T\) in the place of \(W\): <a href="#eq-5-10">(5.10)</a> holds for every \(T\le1/W\).</p>
 <p><strong>Sampling slower: aliasing.</strong> Let \(T&gt;1/W\). The exponentials \(e^{j2\pi ft}\) and \(e^{j2\pi(f+m/T)t}\), with \(m\) an integer, have the same samples, since \(e^{j2\pi(m/T)kT}=1\). So cut the frequency axis in <a href="#eq-5-6">(5.6)</a> into intervals of length \(1/T\) and bring them back onto the first one:</p>
 <div class="math-display" id="eq-5-11">\[x(kT)=\int_{-\infty}^{\infty}\hat x(f)\,e^{j2\pi fkT}\,\mathrm{d}f
@@ -157,6 +162,7 @@
 <div class="tex-center"><figure class="tikz"><img src="figures/lecture-5-4a499495955fd757f3c0.svg" alt="Drawing 5 of the notes" style="width:359px"></figure></div>
 <p class="tex-caption">\(\hat x\) (thick) is wider than \(1/T\), and its copies shifted by \(\pm\frac1T\) (dashed) overlap it. On the band \([-\frac{1}{2T},\frac{1}{2T}]\) the samples see only the sum of the copies (grey), the transform of \(\tilde x\).</p>
 <div class="tex-block tex-remark" id="remark-5-5"><p><strong>Remark 5.5</strong> (real signals). A real signal has \(\hat x(-f)=\hat x^*(f)\), so its band is symmetric. If its highest frequency is \(B\), its bandwidth in the sense of this lecture is \(W=2B\), and it needs \(2B\) real samples per second. The ear hears up to \(20\) kHz: audio needs at least \(40\,000\) samples per second. A compact disc has \(44\,100\), and most sound cards, those of phones and laptops among them, run at \(f_s=48\) kHz.</p></div>
+<div class="widget" data-widget="c5-alias" data-args=""><noscript><p class="hint">Turn on JavaScript to see this illustration.</p></noscript></div>
 <h3 class="cn-h cn-l1" id="cn-5-6"><span class="cn-num">5.6</span> How many numbers is a waveform?</h3>
 <p>Take a signal that lasts \(T_0\) seconds and has the bandwidth \(W\). Count the numbers that describe it, in two ways. By the sampling theorem, it is known from its samples, one every \(1/W\) seconds: \(T_0\,W\) samples fall in its duration. By the Fourier series over its duration, it is known from its coefficients at the frequencies \(k/T_0\): \(W/(1/T_0)=W\,T_0\) of them fall in its band.</p>
 <div class="cn-box"><div class="tex-block"><p><strong>Degrees of freedom.</strong> A signal of duration \(T_0\) and bandwidth \(W\) is described by about \(W\,T_0\) complex numbers (\(W\,T_0\) real numbers if the signal is real).</p></div></div>

@@ -915,6 +915,9 @@ button.cw-bit:hover { border-color: var(--signal); }
   .cw .tick { font-size: 16px; }
   .cw .lbl { font-size: 17px; }
   .cw .lbl-i { font-size: 19px; }
+  .cw .cw-side .tick, .cw .cw-half .tick { font-size: 13px; }
+  .cw .cw-side .lbl, .cw .cw-half .lbl { font-size: 14px; }
+  .cw .cw-side .lbl-i, .cw .cw-half .lbl-i { font-size: 16px; }
 }
 .cw-box { border: 1px solid var(--ink-3); border-radius: 6px; padding: 0.35rem 0.6rem; font: 400 0.78rem/1.2 var(--mono); color: var(--ink); background: var(--sheet); }
 .cw-arrow { color: var(--ink-3); font-family: var(--mono); }
@@ -946,6 +949,28 @@ button.cw-bit:hover { border-color: var(--signal); }
 .cw-sw.s-sig { background: var(--signal); } .cw-sw.s-noise { background: var(--noise); } .cw-sw.s-ok { background: var(--ok); }
 .cw .handle { fill: var(--sheet); stroke: var(--signal); stroke-width: 2.4; cursor: grab; }
 .cw .handle:focus { outline: none; stroke-width: 3.5; }
+/* Lectures 6 and 7: figures side by side, and the extra marks they use */
+.cw-pair { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; justify-content: center; }
+.cw-pair > .cw-figure { min-width: 0; }
+.cw-pair > .cw-side { flex: 0 1 15rem; }
+.cw-pair > .cw-main { flex: 1 1 22rem; }
+.cw-pair > .cw-half { flex: 1 1 16rem; max-width: 24rem; }
+.cw .c-faint { stroke: var(--ink-3); fill: none; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.cw .c-strong { stroke: var(--ink); fill: none; stroke-width: 2.4; }
+.cw .c-level { stroke: var(--ink-3); fill: none; stroke-width: 1; stroke-dasharray: 2 3; }
+.cw .c-trace { stroke: var(--signal); fill: none; stroke-width: 1; stroke-opacity: 0.25; }
+.cw .c-thin { stroke-width: 1.3; }
+.cw .c-stem { stroke: var(--ink-3); stroke-width: 1; fill: none; }
+.cw .c-open { stroke: var(--ok); stroke-width: 4; stroke-linecap: round; }
+.cw .c-closed { stroke: var(--bad); stroke-width: 4; stroke-linecap: round; }
+.cw .c-mark { stroke: var(--signal); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.cw .f-gap { fill: var(--bad); fill-opacity: 0.2; stroke: none; }
+.cw .f-bad-solid { fill: var(--bad); }
+.cw .f-cloud { fill: var(--ink); fill-opacity: 0.3; }
+.cw .f-ok-soft { fill: var(--ok); fill-opacity: 0.2; stroke: var(--ok); stroke-width: 0.6; }
+.cw .f-sig-bar { fill: var(--signal); fill-opacity: 0.16; stroke: var(--signal); stroke-width: 0.6; }
+.cw .f-hollow { fill: var(--sheet); stroke: var(--noise); stroke-width: 1.4; }
+.cw .f-dot { stroke: var(--sheet); stroke-width: 1; }
 
 /* ---------------------------------------------------------------- narrow screens */
 

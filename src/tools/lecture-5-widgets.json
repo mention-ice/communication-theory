@@ -1,1 +1,5 @@
-[]
+[
+  {"after": "The frequencies of a signal of duration $T$ are spaced by $1/T$.", "widget": "c5-fourier"},
+  {"after": "In the picture, each sample carries its own", "widget": "c5-sinc"},
+  {"after": "A compact disc has $44\\,100$", "end": "\\end{remark}", "widget": "c5-alias"}
+]
