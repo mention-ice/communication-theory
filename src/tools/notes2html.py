@@ -9,7 +9,7 @@ converted by pdftocairo). The .tex sources stay out of this repository: they con
 
 Only the text before "\\section*{Exercises}" is converted (the exercises are in content/lecture-N.py).
 The converter knows the macros and environments of the notes (notes_preamble.tex): sections,
-\\paragraph, \\textbf, \\emph, \\newword, \\footnote, \\ref, \\eqref, equation, \\[ \\], center,
+\\paragraph, \\textbf, \\emph, \\newword, \\footnote, \\ref, \\eqref, equation, align*, \\[ \\], center,
 tikzpicture, tabular (with \\multicolumn), itemize, enumerate, blockgraybox, blockwhitebox, proof,
 example, remark.
 Interactive illustrations are placed with lines "%web: <widget> [args]" in the source, or with the
@@ -130,6 +130,9 @@ class Converter:
             num = "%d.%d" % (self.lec, self.eq)
             return "\n@@D" + self.protect(body, True, num, "eq-%d-%d" % (self.lec, self.eq)) + "\n"
         s = re.sub(r"\\begin\{equation\}(.*?)\\end\{equation\}", eqn, s, flags=re.S)
+        # align*: several lines aligned at &, without numbers (Lecture 7)
+        s = re.sub(r"\\begin\{align\*\}(.*?)\\end\{align\*\}",
+                   lambda m: "\n@@D" + self.protect("\\begin{aligned}" + m.group(1) + "\\end{aligned}", True) + "\n", s, flags=re.S)
         s = re.sub(r"\\\[(.*?)\\\]", lambda m: "\n@@D" + self.protect(m.group(1), True) + "\n", s, flags=re.S)
         s = re.sub(r"(?<!\\)\$(.+?)(?<!\\)\$", lambda m: self.protect(m.group(1)), s, flags=re.S)
         return s
@@ -379,6 +382,8 @@ def main():
     s = re.sub(r"\\needspace\{[^}]*\}", "", s)
     s = re.sub(r"\\renewcommand\{\\arraystretch\}\{[^}]*\}", "", s)
     s = re.sub(r"\\mbox\{(\$[^$]*\$)\}", r"\1", s)   # a formula kept on one line in the PDF (Lecture 5)
+    # a minipage that only keeps a drawing and its caption on one page of the PDF (Lecture 7)
+    s = re.sub(r"\\begin\{minipage\}\{\\linewidth\}\s*(\\centering)?|\\end\{minipage\}", "", s)
     figdir = os.path.join(SRC, "figures")
     os.makedirs(figdir, exist_ok=True)
     prefix = "lecture-%d" % lec

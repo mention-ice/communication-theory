@@ -1,0 +1,9 @@
+[
+  {"figure": 1, "scale": 1.45},
+  {"figure": 2, "scale": 1.45},
+  {"figure": 3, "scale": 1.45},
+  {"figure": 4, "scale": 1.45},
+  {"after": "\\small Left: the raised cosine $\\hat v_\\alpha$", "end": "\\end{center}", "widget": "c6-nyquist"},
+  {"after": "Roll-offs between $0.1$ and $0.35$ are common", "widget": "c6-eye"},
+  {"after": "The complex numbers are not a trick of the mathematics", "widget": "c6-passband"}
+]

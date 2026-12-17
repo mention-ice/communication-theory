@@ -139,14 +139,18 @@
       "kind": "lecture",
       "label": "Lecture 6",
       "part": "signals",
-      "title": "Modulation, pulses, Nyquist criterion"
+      "title": "Modulation, pulses, Nyquist criterion",
+      "online": true,
+      "content": "content/lecture-6.py"
     },
     {
       "id": "lecture-7",
       "kind": "lecture",
       "label": "Lecture 7",
       "part": "signals",
-      "title": "Noise and the matched filter"
+      "title": "White noise and the matched filter",
+      "online": true,
+      "content": "content/lecture-7.py"
     },
     {
       "id": "lecture-8",
