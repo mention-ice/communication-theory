@@ -1,7 +1,7 @@
-/* Lecture 7, Section 7.1: the function Q of (7.2), Q(u) = P(N > u) for N ~ N(0, 1).
-   Left: the density (7.1) with mu = 0, sigma = 1, and the tail beyond u (drag u). Right: Q on a logarithmic scale for
+/* Lecture 7, Section 7.2: the function Q of (7.4), Q(u) = P(N > u) for N ~ N(0, 1).
+   Left: the density (7.3) with mu = 0, sigma = 1, and the tail beyond u (drag u). Right: Q on a logarithmic scale for
    0 <= u <= 6, with the bound of exercise 7.1 (dashed). Q is computed from erfc: a series below 2, Laplace's continued
-   fraction above (relative error about 1e-14), so the values of the table of Section 7.1 come out.
+   fraction above (relative error about 1e-14), so the values of the table of Section 7.2 come out.
    Draws into every [data-widget="c7-q"]. Optional argument: u=2. No libraries. */
 (function () {
   "use strict";

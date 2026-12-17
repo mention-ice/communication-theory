@@ -1,8 +1,8 @@
-/* Lecture 6, Sections 6.3 and 6.4: Nyquist's criterion at work.
+/* Lecture 6, Sections 6.6 and 6.7: Nyquist's criterion at work.
    The pulse is the root raised cosine made for the period T0 with the roll-off alpha: |g^(f)|^2 is the raised cosine
-   v^_alpha of (6.9) and v is v_alpha of (6.10), with T0 in the place of T. The transmitter sends its shifts with the
-   period T. Top: the copies |g^(f + l/T)|^2 (l = 0 thick) and their sum, the folded spectrum F(f) of (6.8), against
-   the level T; the difference is shaded. Bottom: v(t) and its values at the times kT, as in (6.7). The two pictures
+   v^_alpha of (6.16) and v is v_alpha of (6.17), with T0 in the place of T. The transmitter sends its shifts with the
+   period T. Top: the copies |g^(f + l/T)|^2 (l = 0 thick) and their sum, the folded spectrum F(f) of (6.15), against
+   the level T; the difference is shaded. Bottom: v(t) and its values at the times kT, as in (6.14). The two pictures
    agree: F = T at every frequency exactly when v(kT) = 0 for every k != 0.
    Draws into every [data-widget="c6-nyquist"]. Optional arguments: alpha=0.5 T=1 (T in units of T0). No libraries. */
 (function () {
@@ -29,7 +29,7 @@
   }
   function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
   function sinc(x) { if (Math.abs(x) < 1e-12) return 1; var p = Math.PI * x; return Math.sin(p) / p; }
-  // the raised cosine (6.9) and its pulse (6.10), with T0 = 1
+  // the raised cosine (6.16) and its pulse (6.17), with T0 = 1
   function vhat(f, a) {
     f = Math.abs(f);
     var lo = (1 - a) / 2, hi = (1 + a) / 2;

@@ -1,4 +1,4 @@
-/* Lecture 7, Sections 7.1 and 7.3: the round cloud. 800 draws of a pair z = (z1, z2) of independent N(0, sigma^2)
+/* Lecture 7, Sections 7.2 and 7.4: the round cloud. 800 draws of a pair z = (z1, z2) of independent N(0, sigma^2)
    (white), or of a pair with the correlation rho = 0.8 (correlated), and their coordinates in the orthonormal basis
    phi1 = (cos theta, sin theta), phi2 = (-sin theta, cos theta): z'1 = <z, phi1>, z'2 = <z, phi2>. White: whatever theta,
    the coordinates have the variance sigma^2 and no correlation, by (b) of the proposition on Gaussian vectors.

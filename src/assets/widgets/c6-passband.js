@@ -1,8 +1,8 @@
-/* Lecture 6, Section 6.5 ("In-phase and quadrature"): a complex number is a cosine and a sine.
-   One symbol a = a_I + j a_Q on the root raised cosine g (roll-off 1/2, (6.10)) and the carrier f_c:
+/* Lecture 6, Section 6.2 ("In-phase and quadrature"): a complex number is a cosine and a sine.
+   One symbol a = a_I + j a_Q on the root raised cosine g (roll-off 1/2, Section 6.7) and the carrier f_c:
      x(t) = sqrt2 Re{a g(t) e^{j2 pi f_c t}} = sqrt2 a_I g(t) cos(2 pi f_c t) - sqrt2 a_Q g(t) sin(2 pi f_c t)
           = sqrt2 |a| g(t) cos(2 pi f_c t + arg a),
-   by (6.11) and (6.13). Left: the plane of a, with the 16-QAM points as guides (drag the point; it snaps to a guide
+   by (6.1) and (6.3). Left: the plane of a, with the 16-QAM points as guides (drag the point; it snaps to a guide
    nearby). Right: x(t), its envelope +-sqrt2 |a| g(t), and on demand its two parts. The slider sets f_c.
    Draws into every [data-widget="c6-passband"]. Optional argument: fc=2 (in units of 1/T). No libraries. */
 (function () {
@@ -39,7 +39,7 @@
     });
     return t;
   }
-  function g(t) {   // root raised cosine (6.10), T = 1, alpha = 1/2, with its limits
+  function g(t) {   // root raised cosine (Section 6.7), T = 1, alpha = 1/2, with its limits
     var a = ALPHA;
     if (Math.abs(t) < 1e-9) return 1 - a + 4 * a / Math.PI;
     var d = 1 - 16 * a * a * t * t;
@@ -122,7 +122,7 @@
 
     var read = el("p", "cw-readout"); box.appendChild(read);
     box.appendChild(el("p", "cw-note", "The pulse <i>g</i> is the root raised cosine with <i>α</i> = 1/2. Drag the point <i>a</i>: its length sets the envelope (dashed), its angle slides the carrier under the envelope. " +
-      "The receiver of Section 6.6 finds <i>a<sub>I</sub></i> and <i>a<sub>Q</sub></i> again as the inner products of <i>x</i> with <i>ϕ</i><sub>0,<i>I</i></sub> and <i>ϕ</i><sub>0,<i>Q</i></sub>."));
+      "The receiver of Section 6.4 finds <i>a<sub>I</sub></i> and <i>a<sub>Q</sub></i> again as the inner products of <i>x</i> with <i>ϕ</i><sub>0,<i>I</i></sub> and <i>ϕ</i><sub>0,<i>Q</i></sub>."));
     root.appendChild(box);
 
     var GS = [];

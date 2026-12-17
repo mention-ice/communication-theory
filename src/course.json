@@ -148,7 +148,7 @@
       "kind": "lecture",
       "label": "Lecture 7",
       "part": "signals",
-      "title": "White noise and the matched filter",
+      "title": "White noise and the equivalent discrete-time channel",
       "online": true,
       "content": "content/lecture-7.py"
     },

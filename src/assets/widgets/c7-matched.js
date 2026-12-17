@@ -1,10 +1,10 @@
-/* Lecture 7, Section 7.5: the matched filter at work. Sixteen BPSK symbols a_k = +-sqrt(Es), sqrt(Es) = 1, on the root
-   raised cosine g (roll-off 1/2, (6.10)), and a white Gaussian noise with PSD N0/2. The computation is done on a grid
+/* Lecture 7, Section 7.7: the matched filter at work. Sixteen BPSK symbols a_k = +-sqrt(Es), sqrt(Es) = 1, on the root
+   raised cosine g (roll-off 1/2, Section 6.7), and a white Gaussian noise with PSD N0/2. The computation is done on a grid
    of FS = 24 points per symbol period: the noise is a sequence of independent N(0, (N0/2) FS), which is white noise
    seen in the band [-FS/2, FS/2] (16 times the band of the signal), and the filter computes the inner products
    (h * Y)(t) = int Y(u) g(u - t) du as Riemann sums. Top: x(t) and the received Y(t) as drawn. Middle: the output of the
    matched filter g(-t), without noise (dashed: sum_k a_k v(t - kT)) and with it; its samples at the times kT are
-   y_k = a_k + z_k, z_k ~ N(0, N0/2) (7.7). Bottom: the samples on a line, with the two laws N(+-1, N0/2).
+   y_k = a_k + z_k, z_k ~ N(0, N0/2) (7.9). Bottom: the samples on a line, with the two laws N(+-1, N0/2).
    Draws into every [data-widget="c7-matched"]. Optional argument: snr=8 (Es/N0 in dB). No libraries. */
 (function () {
   "use strict";
@@ -48,7 +48,7 @@
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
-  function g(t) {   // root raised cosine (6.10), T = 1, with its limits
+  function g(t) {   // root raised cosine (Section 6.7), T = 1, with its limits
     var a = ALPHA;
     if (Math.abs(t) < 1e-9) return 1 - a + 4 * a / Math.PI;
     var d = 1 - 16 * a * a * t * t;

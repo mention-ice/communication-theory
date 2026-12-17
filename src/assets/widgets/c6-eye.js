@@ -1,7 +1,7 @@
-/* Lecture 6, Section 6.4 ("What the extra band buys"): the eye diagram.
+/* Lecture 6, Section 6.7 ("What the extra band buys"): the eye diagram.
    A burst of 240 random symbols a_k (BPSK, or 4-PAM with the levels -1, -1/3, 1/3, 1) goes through the root raised
    cosine g_alpha and the filter g_alpha(-t) of the receiver, which gives r(t) = sum_k a_k v_alpha(t - kT) with v_alpha of
-   (6.10) (Lecture 7 adds the noise). The pieces of r around 160 sampling times, r(kT + s) for -T <= s <= T, are drawn
+   (6.17) (Lecture 7 adds the noise). The pieces of r around 160 sampling times, r(kT + s) for -T <= s <= T, are drawn
    on top of each other. At s = 0 each piece passes through its symbol (Nyquist): the eye is open. Moving the sampling
    time to kT + tau adds the interference of the other symbols; the dots are the samples r(kT + tau), and the bars
    beside them show what is left of the eye between neighbouring levels (green) or how far it is closed (red).
@@ -30,7 +30,7 @@
   }
   function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
   function sinc(x) { if (Math.abs(x) < 1e-12) return 1; var p = Math.PI * x; return Math.sin(p) / p; }
-  function v(t, a) {   // (6.10) with T = 1
+  function v(t, a) {   // (6.17) with T = 1
     var d = 1 - 4 * a * a * t * t;
     if (Math.abs(d) < 1e-9) return Math.PI / 4 * sinc(1 / (2 * a));
     return sinc(t) * Math.cos(Math.PI * a * t) / d;

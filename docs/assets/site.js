@@ -434,6 +434,14 @@
         var b = blockOf(els[i]);
         if (els[i].getBoundingClientRect().width > b.clientWidth + 1) els[i].classList.add("wide-inline");
       }
+      // A display formula that is a little wider than the column (up to a quarter) is drawn smaller,
+      // so that it fits with its number; a wider one keeps its size and scrolls.
+      var ds = document.querySelectorAll(".math-display");
+      for (i = 0; i < ds.length; i++) ds[i].style.fontSize = "";
+      for (i = 0; i < ds.length; i++) {
+        var over = ds[i].scrollWidth / ds[i].clientWidth;
+        if (over > 1.004 && over <= 1.25) ds[i].style.fontSize = Math.floor(98 / over) + "%";
+      }
     }
     var tries = 0;
     function wait() {
