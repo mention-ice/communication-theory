@@ -1,4 +1,4 @@
-/* Lecture 7, Section 7.7: the matched filter at work. Sixteen BPSK symbols a_k = +-sqrt(Es), sqrt(Es) = 1, on the root
+/* Lecture 7, after Remark 7.2 (end of Section 7.6): the matched filter at work. Sixteen BPSK symbols a_k = +-sqrt(Es), sqrt(Es) = 1, on the root
    raised cosine g (roll-off 1/2, Section 6.7), and a white Gaussian noise with PSD N0/2. The computation is done on a grid
    of FS = 24 points per symbol period: the noise is a sequence of independent N(0, (N0/2) FS), which is white noise
    seen in the band [-FS/2, FS/2] (16 times the band of the signal), and the filter computes the inner products

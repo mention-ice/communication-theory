@@ -1,9 +1,8 @@
 [
   {"figure": 1, "scale": 1.45},
   {"figure": 2, "scale": 1.45},
-  {"figure": 3, "scale": 1.45},
   {"after": "proves the law of the $z_k$, and Section", "widget": "c6-chain", "args": "snr=10"},
   {"after": "Lecture 8 writes every error probability with $Q$.", "widget": "c7-q"},
   {"after": "the cloud of the noise is round, and it looks the same in every orthonormal basis", "widget": "c7-cloud"},
-  {"after": "The noise samples, jointly Gaussian, are independent for the same reason", "widget": "c7-matched"}
+  {"after": "Exercise 7.4 compares the matched filter with simpler receivers.", "widget": "c7-matched"}
 ]
