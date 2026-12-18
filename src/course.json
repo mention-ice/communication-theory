@@ -141,7 +141,7 @@
       "part": "signals",
       "title": "Modulation, pulses, Nyquist criterion",
       "online": true,
-      "content": "content/lecture-6.py"
+      "content": "content/lecture-6.py", "opens_at": "2026-12-18T15:30:00+01:00", "preview_hash": "719d597d580f52002d265b2fe253a4c974f7728f25127bb7574e396948358c8b"
     },
     {
       "id": "lecture-7",
@@ -150,7 +150,7 @@
       "part": "signals",
       "title": "White noise and the equivalent discrete-time channel",
       "online": true,
-      "content": "content/lecture-7.py"
+      "content": "content/lecture-7.py", "opens_at": "2026-12-18T15:30:00+01:00", "preview_hash": "719d597d580f52002d265b2fe253a4c974f7728f25127bb7574e396948358c8b"
     },
     {
       "id": "lecture-8",
